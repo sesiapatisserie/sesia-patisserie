@@ -18,13 +18,16 @@ export function businessSchema() {
     servesCuisine: "Pâtisserie",
     address: {
       "@type": "PostalAddress",
-      streetAddress: contact.addressStreet,
       addressLocality: contact.addressLocality,
       addressRegion: contact.addressRegion,
       postalCode: contact.addressPostalCode,
       addressCountry: contact.addressCountry,
     },
-    areaServed: { "@type": "AdministrativeArea", name: "Vendée" },
+    // Activité à domicile : on annonce une zone de service, pas une adresse de rue.
+    areaServed: [
+      { "@type": "City", name: "Landeronde" },
+      { "@type": "AdministrativeArea", name: "Vendée" },
+    ],
     founder: { "@type": "Person", name: "Chloé", jobTitle: "Pâtissière" },
     sameAs: socials.map((social) => social.href),
     hasOfferCatalog: {

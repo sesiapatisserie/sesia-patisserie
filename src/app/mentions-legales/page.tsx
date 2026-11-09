@@ -21,7 +21,7 @@ const sections = [
   {
     title: "Éditeur du site",
     body: [
-      `${legal.publisher}, ${contact.addressStreet}, ${contact.addressPostalCode} ${contact.addressLocality}, France.`,
+      `${legal.publisher}, ${contact.legalStreet}, ${contact.addressPostalCode} ${contact.addressLocality}, France.`,
       `Téléphone : ${contact.phoneDisplay} — E-mail : ${contact.email}`,
       "Entreprise individuelle (auto-entreprise). Numéro SIRET : 927 889 030 00015.",
     ],

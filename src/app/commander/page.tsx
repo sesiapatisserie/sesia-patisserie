@@ -70,7 +70,7 @@ export default function CommanderPage() {
                       </a>
                     </li>
                     <li>
-                      <p className="text-[0.68rem] uppercase tracking-[0.18em] text-cream/45">Adresse</p>
+                      <p className="text-[0.68rem] uppercase tracking-[0.18em] text-cream/45">Localisation</p>
                       <address className="mt-1.5 font-display text-[1.45rem] not-italic leading-snug">
                         {contact.addressLines.map((line) => (
                           <span key={line} className="block">

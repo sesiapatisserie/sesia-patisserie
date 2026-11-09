@@ -8,7 +8,7 @@ import { Marquee } from "@/components/Marquee";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
 import { cn } from "@/lib/utils";
-import { about, categories, hero, numberCakes, photos, productsIntro, site } from "@/content/site";
+import { about, categories, hero, localPresence, numberCakes, photos, productsIntro, site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: { absolute: site.homeTitle },
@@ -178,6 +178,33 @@ export default function HomePage() {
                 </Link>
               </Reveal>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Présence locale */}
+      <section className="bg-cream pb-24 lg:pb-36">
+        <div className="container-page">
+          <div className="grid gap-12 rounded-[2rem] bg-sand/70 p-8 sm:p-12 lg:grid-cols-12 lg:gap-16 lg:p-16">
+            <div className="lg:col-span-5">
+              <SectionHeading eyebrow={localPresence.eyebrow} title={localPresence.title} />
+            </div>
+            <div className="lg:col-span-7 lg:pt-3">
+              {localPresence.paragraphs.map((paragraph, index) => (
+                <Reveal key={paragraph} delay={index * 90}>
+                  <p className={cn("text-[1.0625rem] leading-[1.85] text-ink-700/85", index > 0 && "mt-5")}>{paragraph}</p>
+                </Reveal>
+              ))}
+              <Reveal delay={200}>
+                <ul className="mt-8 flex flex-wrap gap-2">
+                  {localPresence.keywords.map((keyword) => (
+                    <li key={keyword} className="rounded-full border border-ink/12 bg-cream-50 px-4 py-2 text-[0.82rem] text-ink-700">
+                      {keyword}
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            </div>
           </div>
         </div>
       </section>

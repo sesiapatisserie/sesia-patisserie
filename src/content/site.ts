@@ -13,18 +13,20 @@ export const site = {
   tagline: "Pâtisserie artisanale faite maison",
   city: "Landeronde",
   region: "Vendée",
-  /** Titre d'accueil, repris de l'ancien site avec la nouvelle localité. */
-  homeTitle: "Sesia Pâtisserie | Pâtisserie | Landeronde, Vendée",
+  /** Titre d'accueil : marque + « Pâtisserie à Landeronde », la requête locale visée. */
+  homeTitle: "Sesia Pâtisserie | Pâtisserie à Landeronde, Vendée",
   description:
-    "Sesia Pâtisserie, découvrez nos diverses créations pour vos évènements : number cakes, tartes, pavlovas et mignardises faits maison à Landeronde, en Vendée.",
+    "Pâtisserie artisanale faite maison à Landeronde (Vendée) : number cakes, tartes, pavlovas et mignardises personnalisés pour tous vos événements. Commande sur devis.",
   url: "https://www.sesia-patisserie.com",
   /** Validation Google Search Console, conservée depuis le site Wix. */
   googleSiteVerification: "na4UL_kqY0btPs7vEMgkUvV_-rITlXASe_kUCMyObTw",
 };
 
 export const contact = {
-  addressLines: ["19 rue des Bergeronnettes", "85150 Landeronde"],
-  addressStreet: "19 rue des Bergeronnettes",
+  /** Affichage public : la commune seulement, pas l'adresse exacte (activité à domicile). */
+  addressLines: ["Landeronde", "85150 · Vendée"],
+  /** Adresse complète : uniquement pour les mentions légales (obligation de l'éditeur). */
+  legalStreet: "19 rue des Bergeronnettes",
   addressLocality: "Landeronde",
   addressRegion: "Pays de la Loire",
   addressPostalCode: "85150",
@@ -87,10 +89,21 @@ export const photos = {
 /* -------------------------------------------------------------------------- */
 
 export const hero = {
-  eyebrow: "Pâtisserie artisanale · Vendée",
+  eyebrow: "Pâtisserie artisanale · Landeronde, Vendée",
   text: "Toutes nos pâtisseries sont uniques et entièrement personnalisables.",
   primaryCta: { label: "Commandez dès maintenant", href: "/commander" },
   secondaryCta: { label: "Nos créations", href: "/creations" },
+};
+
+/** Bloc de contenu local de l'accueil (référencement « pâtisserie Landeronde »). */
+export const localPresence = {
+  eyebrow: "Landeronde · Vendée",
+  title: "Votre pâtisserie faite maison à Landeronde",
+  paragraphs: [
+    "Sesia Pâtisserie est une pâtisserie artisanale installée à Landeronde, en Vendée. Chloé y prépare à la main des number cakes, des tartes, des pavlovas et des mignardises, entièrement personnalisables pour vos anniversaires, mariages, baptêmes et autres événements.",
+    "Chaque création est réalisée sur commande : on discute de vos envies, vous recevez un devis, puis votre gâteau est préparé avec des ingrédients de qualité, comme la vanille de Madagascar. Contactez-nous pour toute commande à Landeronde et dans les environs.",
+  ],
+  keywords: ["Number cake Landeronde", "Gâteau d'anniversaire Vendée", "Tartes & pavlova", "Mignardises pour réceptions"],
 };
 
 export const productsIntro = {
@@ -235,7 +248,7 @@ export const numberCakes: Category = {
   seo: {
     title: "Number cake",
     description:
-      "Le Number Cake, best-seller de Sesia Pâtisserie : pâte sucrée et crème onctueuse, 9 parfums au choix (chocolat, citron, Oreo, façon Tatin…). 3,80 € la part, sur devis, à Landeronde.",
+      "Number cake à Landeronde (Vendée) : le best-seller de Sesia Pâtisserie, pâte sucrée et crème onctueuse, 9 parfums au choix (chocolat, citron, Oreo, façon Tatin…). 3,80 € la part, sur devis.",
   },
 };
 
@@ -295,7 +308,7 @@ export const cakes: Category = {
   seo: {
     title: "Nos gateaux",
     description:
-      "Tarte citron meringuée, tout chocolat, fruits de saison, chocolat coco et pavlova : les gâteaux faits maison de Sesia Pâtisserie, en 6 ou 8 parts, dès 19,20 €.",
+      "Tarte citron meringuée, tout chocolat, fruits de saison, chocolat coco et pavlova : les gâteaux faits maison de Sesia Pâtisserie à Landeronde (Vendée), en 6 ou 8 parts, dès 19,20 €.",
   },
 };
 
@@ -334,7 +347,7 @@ export const mignardises: Category = {
   seo: {
     title: "Nos migniardises",
     description:
-      "Mini tartes citron, chocolat et fruits de saison, chouquettes, cookies et mini donuts : les mignardises de Sesia Pâtisserie à 1,20 € pièce (30 minimum), pour vos buffets.",
+      "Mini tartes citron, chocolat et fruits de saison, chouquettes, cookies et mini donuts : les mignardises de Sesia Pâtisserie à Landeronde (Vendée), à 1,20 € pièce (30 minimum), pour vos buffets.",
   },
 };
 
