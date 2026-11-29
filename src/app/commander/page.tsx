@@ -27,7 +27,7 @@ export default function CommanderPage() {
         <div className="container-page">
           <ol className="grid divide-y divide-ink/8 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
             {orderPage.steps.map((step, index) => (
-              <Reveal as="li" key={step.title} delay={index * 100} className="py-8 sm:px-8 sm:first:pl-0 sm:last:pr-0">
+              <Reveal as="li" key={step.title} delay={index * 100} className="py-4 sm:px-8 sm:py-8 sm:first:pl-0 sm:last:pr-0">
                 <p className="font-display text-sm italic text-gold">Étape 0{index + 1}</p>
                 <p className="mt-2 font-display text-2xl text-ink">{step.title}</p>
                 <p className="mt-1.5 text-sm leading-relaxed text-ink-500">{step.text}</p>
@@ -37,14 +37,14 @@ export default function CommanderPage() {
         </div>
       </section>
 
-      <section className="bg-cream py-20 lg:py-28">
-        <div className="container-page grid gap-14 lg:grid-cols-12 lg:gap-16">
+      <section className="bg-cream py-8 sm:py-16 lg:py-28">
+        <div className="container-page grid gap-6 sm:gap-14 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-8">
             <Reveal>
-              <div className="rounded-[2rem] bg-cream-50 p-6 shadow-[0_30px_80px_-50px_rgba(27,22,19,0.35)] sm:p-10 lg:p-14">
+              <div className="rounded-3xl bg-cream-50 p-5 shadow-[0_30px_80px_-50px_rgba(27,22,19,0.35)] sm:p-10 lg:p-14">
                 <h2 className="text-4xl text-ink sm:text-5xl">{orderPage.title}</h2>
                 <p className="mt-4 text-[0.95rem] text-ink-500">Les champs marqués d&apos;un * sont obligatoires.</p>
-                <div className="mt-12">
+                <div className="mt-6 sm:mt-12">
                   <OrderForm />
                 </div>
               </div>
@@ -52,11 +52,11 @@ export default function CommanderPage() {
           </div>
 
           <aside className="lg:col-span-4">
-            <div className="space-y-5 lg:sticky lg:top-32">
+            <div className="space-y-3 sm:space-y-5 lg:sticky lg:top-32">
               <Reveal delay={100}>
-                <div className="rounded-[1.75rem] bg-ink p-8 text-cream lg:p-10">
+                <div className="rounded-3xl bg-ink p-6 text-cream sm:p-8 lg:p-10">
                   <p className="eyebrow text-gold-light">Contact direct</p>
-                  <ul className="mt-8 space-y-7">
+                  <ul className="mt-5 space-y-4 sm:mt-8 sm:space-y-7">
                     <li>
                       <p className="text-[0.68rem] uppercase tracking-[0.18em] text-cream/45">Téléphone</p>
                       <a href={`tel:${contact.phoneHref}`} className="mt-1.5 block font-display text-[1.7rem] transition-colors hover:text-gold-light">
@@ -84,7 +84,7 @@ export default function CommanderPage() {
               </Reveal>
 
               <Reveal delay={180}>
-                <div className="rounded-[1.75rem] border border-ink/10 p-8 lg:p-10">
+                <div className="rounded-3xl border border-ink/10 p-6 sm:p-8 lg:p-10">
                   <p className="eyebrow text-gold-dark">Suivez-nous</p>
                   <ul className="mt-6 divide-y divide-ink/8">
                     {socials.map((social) => (

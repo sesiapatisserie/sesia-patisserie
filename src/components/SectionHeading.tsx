@@ -43,7 +43,7 @@ export function SectionHeading({
       <Reveal delay={80}>
         <Heading
           className={cn(
-            "mt-6 text-[2.6rem] leading-[1.04] sm:text-5xl lg:text-[3.75rem]",
+            "mt-4 text-[2rem] leading-[1.06] sm:mt-6 sm:text-5xl lg:text-[3.75rem]",
             tone === "light" ? "text-cream" : "text-ink",
           )}
         >
@@ -55,7 +55,7 @@ export function SectionHeading({
         <Reveal delay={150}>
           <p
             className={cn(
-              "mt-7 text-[1.0625rem] leading-[1.8]",
+              "mt-4 text-[1rem] leading-[1.7] sm:mt-7 sm:text-[1.0625rem] sm:leading-[1.8]",
               tone === "light" ? "text-cream/70" : "text-ink-500",
             )}
           >

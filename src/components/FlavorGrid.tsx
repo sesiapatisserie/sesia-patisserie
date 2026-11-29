@@ -10,7 +10,7 @@ export function FlavorSwatch({ colors, className }: { colors: Flavor["colors"]; 
         <span
           key={color + index}
           className={cn(
-            "block h-11 w-11 rounded-full shadow-[inset_0_-6px_12px_rgba(0,0,0,0.12),0_6px_14px_-6px_rgba(27,22,19,0.35)] ring-[3px] ring-cream-50",
+            "block h-9 w-9 rounded-full sm:h-11 sm:w-11 shadow-[inset_0_-6px_12px_rgba(0,0,0,0.12),0_6px_14px_-6px_rgba(27,22,19,0.35)] ring-[3px] ring-cream-50",
             index > 0 && "-ml-3.5",
           )}
           style={{ backgroundColor: color }}
@@ -22,10 +22,10 @@ export function FlavorSwatch({ colors, className }: { colors: Flavor["colors"]; 
 
 export function FlavorGrid({ flavors, accentInk }: { flavors: Flavor[]; accentInk: string }) {
   return (
-    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+    <ul className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 lg:gap-5">
       {flavors.map((flavor, index) => (
         <Reveal as="li" key={flavor.name} delay={(index % 3) * 90}>
-          <article className="group flex h-full flex-col rounded-[1.6rem] border border-ink/[0.07] bg-cream-50 p-7 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-ink/15 hover:shadow-[0_28px_50px_-30px_rgba(27,22,19,0.4)] lg:p-8">
+          <article className="group flex h-full flex-col rounded-[1.6rem] border border-ink/[0.07] bg-cream-50 p-4 transition-all sm:p-7 duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-ink/15 hover:shadow-[0_28px_50px_-30px_rgba(27,22,19,0.4)] lg:p-8">
             <div className="flex items-start justify-between">
               <FlavorSwatch colors={flavor.colors} />
               <span className="font-display text-lg italic" style={{ color: accentInk }}>
@@ -33,10 +33,10 @@ export function FlavorGrid({ flavors, accentInk }: { flavors: Flavor[]; accentIn
               </span>
             </div>
 
-            <h3 className="mt-7 text-[1.85rem] leading-[1.1] text-ink">{flavor.name}</h3>
+            <h3 className="mt-3 text-[1.45rem] leading-[1.1] text-ink sm:mt-7 sm:text-[1.85rem]">{flavor.name}</h3>
 
             {flavor.notes?.length ? (
-              <ul className="mt-4 flex flex-wrap gap-1.5">
+              <ul className="mt-2.5 flex flex-wrap gap-1.5 sm:mt-4">
                 {flavor.notes.map((note) => (
                   <li
                     key={note}
@@ -50,7 +50,7 @@ export function FlavorGrid({ flavors, accentInk }: { flavors: Flavor[]; accentIn
             ) : null}
 
             {flavor.description ? (
-              <p className="mt-5 text-[1rem] leading-[1.75] text-ink-700/85">{flavor.description}</p>
+              <p className="mt-3 text-[0.92rem] leading-[1.6] text-ink-700/85 sm:mt-5 sm:text-[1rem] sm:leading-[1.75]">{flavor.description}</p>
             ) : null}
           </article>
         </Reveal>

@@ -55,9 +55,9 @@ export default function MentionsLegalesPage() {
   return (
     <>
       <PageHeader eyebrow="Informations" title="Mentions légales" image={photos.tarteCitronDetail} className="min-h-[52svh] lg:min-h-[56svh]" />
-      <section className="bg-cream py-20 lg:py-28">
+      <section className="bg-cream py-8 sm:py-16 lg:py-28">
         <div className="container-page max-w-3xl">
-          <div className="space-y-12">
+          <div className="space-y-8 sm:space-y-12">
             {sections.map((section) => (
               <div key={section.title} id={slugify(section.title)} className="scroll-mt-32">
                 <h2 className="text-2xl text-ink">{section.title}</h2>

@@ -171,22 +171,22 @@ export function OrderForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-12">
+    <form onSubmit={handleSubmit} className="space-y-8 sm:space-y-12">
       <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
       <fieldset>
-        <legend className="flex items-center gap-4 font-display text-[1.7rem] text-ink">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-ink font-sans text-xs text-cream">1</span>
+        <legend className="flex items-center gap-3 font-display text-[1.35rem] text-ink sm:gap-4 sm:text-[1.7rem]">
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-ink font-sans text-xs text-cream sm:h-9 sm:w-9">1</span>
           Que souhaitez-vous&nbsp;?
         </legend>
 
-        <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div className="mt-4 grid grid-cols-2 gap-2 sm:mt-6 sm:grid-cols-4 sm:gap-3">
           {orderPage.products.map((option) => {
             const active = option.value === product;
             return (
               <label
                 key={option.value}
                 className={cn(
-                  "relative flex min-h-20 cursor-pointer items-center rounded-2xl border px-5 py-4 text-[0.92rem] leading-snug transition-all duration-300",
+                  "relative flex min-h-14 cursor-pointer items-center rounded-2xl border px-4 py-3 sm:min-h-20 sm:px-5 sm:py-4 text-[0.92rem] leading-snug transition-all duration-300",
                   active
                     ? "border-ink bg-ink text-cream shadow-[0_12px_30px_-12px_rgba(27,22,19,0.45)]"
                     : "border-ink/12 bg-cream-50 text-ink-700 hover:border-ink/35",
@@ -213,7 +213,7 @@ export function OrderForm() {
           })}
         </div>
 
-        <div className="mt-6 grid gap-5 sm:grid-cols-2">
+        <div className="mt-4 grid gap-4 sm:mt-6 sm:gap-5 sm:grid-cols-2">
           {flavors.length ? (
             <div>
               <label className={labelClass} htmlFor="parfum">
@@ -263,11 +263,11 @@ export function OrderForm() {
       </fieldset>
 
       <fieldset>
-        <legend className="flex items-center gap-4 font-display text-[1.7rem] text-ink">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-ink font-sans text-xs text-cream">2</span>
+        <legend className="flex items-center gap-3 font-display text-[1.35rem] text-ink sm:gap-4 sm:text-[1.7rem]">
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-ink font-sans text-xs text-cream sm:h-9 sm:w-9">2</span>
           Pour quand&nbsp;?
         </legend>
-        <div className="mt-6 grid gap-5 sm:grid-cols-2">
+        <div className="mt-4 grid grid-cols-2 gap-3 sm:mt-6 sm:gap-5">
           <div>
             <label className={labelClass} htmlFor="date">
               Date souhaitée
@@ -284,11 +284,11 @@ export function OrderForm() {
       </fieldset>
 
       <fieldset>
-        <legend className="flex items-center gap-4 font-display text-[1.7rem] text-ink">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-ink font-sans text-xs text-cream">3</span>
+        <legend className="flex items-center gap-3 font-display text-[1.35rem] text-ink sm:gap-4 sm:text-[1.7rem]">
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-ink font-sans text-xs text-cream sm:h-9 sm:w-9">3</span>
           Vos coordonnées
         </legend>
-        <div className="mt-6 grid gap-5 sm:grid-cols-2">
+        <div className="mt-4 grid gap-4 sm:mt-6 sm:gap-5 sm:grid-cols-2">
           <div>
             <label className={labelClass} htmlFor="prenom">
               Prénom *

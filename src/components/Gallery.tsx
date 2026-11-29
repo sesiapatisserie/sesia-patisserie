@@ -55,7 +55,7 @@ export function Gallery() {
               onClick={() => setCategory(name)}
               aria-pressed={active}
               className={cn(
-                "flex shrink-0 items-center gap-2.5 rounded-full border px-5 py-2.5 text-[0.72rem] font-medium uppercase tracking-[0.16em] transition-all duration-300",
+                "flex shrink-0 items-center gap-2.5 rounded-full border px-4 py-2 text-[0.72rem] sm:px-5 sm:py-2.5 font-medium uppercase tracking-[0.16em] transition-all duration-300",
                 active
                   ? "border-ink bg-ink text-cream"
                   : "border-ink/15 text-ink-500 hover:border-ink/40 hover:text-ink",
@@ -68,7 +68,7 @@ export function Gallery() {
         })}
       </div>
 
-      <ul className="mt-12 columns-2 gap-3 sm:gap-5 lg:columns-3">
+      <ul className="mt-6 columns-2 sm:mt-12 gap-3 sm:gap-5 lg:columns-3">
         {items.map((item, i) => (
           <li
             key={`${category}-${item.src}`}

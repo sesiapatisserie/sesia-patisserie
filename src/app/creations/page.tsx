@@ -26,16 +26,16 @@ export default function CreationsPage() {
         position="center 45%"
       />
 
-      <section className="bg-cream py-20 lg:py-28">
-        <div className="container-page space-y-5 lg:space-y-6">
+      <section className="bg-cream py-8 sm:py-16 lg:py-28">
+        <div className="container-page space-y-4 sm:space-y-5 lg:space-y-6">
           {categories.map((category, index) => (
             <Reveal key={category.slug}>
               <Link
                 href={category.href}
-                className="group grid overflow-hidden rounded-[2rem] transition-shadow duration-700 hover:shadow-[0_40px_80px_-50px_rgba(27,22,19,0.5)] lg:grid-cols-2"
+                className="group grid overflow-hidden rounded-3xl transition-shadow sm:rounded-[2rem] duration-700 hover:shadow-[0_40px_80px_-50px_rgba(27,22,19,0.5)] lg:grid-cols-2"
                 style={{ backgroundColor: category.accent.bg }}
               >
-                <div className={cn("relative aspect-[4/3] overflow-hidden lg:aspect-auto lg:min-h-[34rem]", index % 2 === 1 && "lg:order-2")}>
+                <div className={cn("relative aspect-[16/9] overflow-hidden sm:aspect-[4/3] lg:aspect-auto lg:min-h-[34rem]", index % 2 === 1 && "lg:order-2")}>
                   <Image
                     src={category.cover.src}
                     alt={category.cover.alt}
@@ -43,19 +43,19 @@ export default function CreationsPage() {
                     sizes="(min-width: 1024px) 50vw, 100vw"
                     className="object-cover transition-transform duration-[1.4s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
                   />
-                  <span className="absolute left-6 top-6 flex h-14 w-14 items-center justify-center rounded-full bg-cream/90 font-display text-xl italic text-ink backdrop-blur">
+                  <span className="absolute left-4 top-4 flex h-11 w-11 sm:left-6 sm:top-6 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-cream/90 font-display text-xl italic text-ink backdrop-blur">
                     0{index + 1}
                   </span>
                 </div>
 
-                <div className="flex flex-col justify-center p-8 sm:p-12 lg:p-16">
+                <div className="flex flex-col justify-center p-5 sm:p-12 lg:p-16">
                   <p className="eyebrow" style={{ color: category.accent.ink }}>
                     {category.eyebrow}
                   </p>
-                  <h2 className="mt-5 text-[2.8rem] leading-[1] text-ink sm:text-6xl">{category.title}</h2>
-                  <p className="mt-6 max-w-md text-[1.0625rem] leading-[1.8] text-ink-700/80">{category.teaser}</p>
+                  <h2 className="mt-3 text-[2.2rem] leading-[1] text-ink sm:mt-5 sm:text-6xl">{category.title}</h2>
+                  <p className="mt-3 max-w-md text-[0.95rem] leading-[1.65] text-ink-700/80 sm:mt-6 sm:text-[1.0625rem] sm:leading-[1.8]">{category.teaser}</p>
 
-                  <div className="mt-9 flex items-center gap-4">
+                  <div className="mt-4 flex items-center gap-4 sm:mt-9">
                     <span className="flex -space-x-2" aria-hidden>
                       {category.flavors.slice(0, 6).map((flavor) => (
                         <FlavorSwatch key={flavor.name} colors={[flavor.colors[0]]} className="[&>span]:h-8 [&>span]:w-8 [&>span]:ring-2" />
@@ -66,7 +66,7 @@ export default function CreationsPage() {
                     </span>
                   </div>
 
-                  <div className="mt-10 flex items-center justify-between border-t border-ink/12 pt-7">
+                  <div className="mt-4 flex items-center justify-between border-t border-ink/12 pt-4 sm:mt-10 sm:pt-7">
                     <span>
                       <span className="block text-xs uppercase tracking-[0.16em] text-ink-500">Tarif</span>
                       <span className="mt-1 block font-display text-3xl text-ink">{category.priceFrom}</span>

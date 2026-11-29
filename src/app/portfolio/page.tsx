@@ -25,16 +25,16 @@ export default function GaleriePage() {
         position="center 60%"
       />
 
-      <section className="bg-cream py-20 lg:py-28">
+      <section className="bg-cream py-8 sm:py-16 lg:py-28">
         <div className="container-page">
           <Gallery />
 
           {instagram ? (
             <Reveal>
-              <div className="mt-20 flex flex-col items-center text-center">
+              <div className="mt-10 flex flex-col items-center text-center sm:mt-20">
                 <p className="eyebrow text-gold-dark">Encore plus de douceurs</p>
-                <p className="mt-5 font-display text-4xl text-ink">Suivez-nous sur Instagram</p>
-                <Button href={instagram.href} variant="outline" className="mt-8">
+                <p className="mt-3 font-display text-3xl text-ink sm:mt-5 sm:text-4xl">Suivez-nous sur Instagram</p>
+                <Button href={instagram.href} variant="outline" className="mt-5 sm:mt-8">
                   {instagram.handle}
                 </Button>
               </div>

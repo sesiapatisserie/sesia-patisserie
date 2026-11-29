@@ -9,16 +9,16 @@ export function Footer() {
     <footer className="grain relative overflow-hidden bg-ink text-cream">
       <div className="container-page relative z-10">
         {/* Appel à l'action */}
-        <div className="flex flex-col items-start justify-between gap-10 border-b border-cream/10 py-20 lg:flex-row lg:items-end lg:py-28">
+        <div className="flex flex-col items-start justify-between gap-6 border-b border-cream/10 py-10 sm:gap-10 sm:py-20 lg:flex-row lg:items-end lg:py-28">
           <div>
             <p className="eyebrow text-gold-light">Une envie, un événement ?</p>
-            <p className="mt-6 max-w-3xl font-display text-[clamp(2.4rem,6vw,4.6rem)] leading-[1.02]">
+            <p className="mt-4 max-w-3xl font-display text-[clamp(1.9rem,6vw,4.6rem)] sm:mt-6 leading-[1.02]">
               Créons ensemble la pâtisserie <em className="text-gold-light">de votre moment</em>.
             </p>
           </div>
           <Link
             href="/commander"
-            className="group inline-flex shrink-0 items-center gap-3 rounded-full bg-cream px-9 py-5 text-[0.74rem] font-medium uppercase tracking-[0.2em] text-ink transition-colors duration-500 hover:bg-gold-light"
+            className="group inline-flex shrink-0 items-center gap-3 rounded-full bg-cream px-7 py-4 text-[0.74rem] sm:px-9 sm:py-5 font-medium uppercase tracking-[0.2em] text-ink transition-colors duration-500 hover:bg-gold-light"
           >
             Demander un devis
             <span aria-hidden className="transition-transform duration-500 group-hover:translate-x-1">
@@ -27,15 +27,15 @@ export function Footer() {
           </Link>
         </div>
 
-        <div className="grid gap-14 py-16 sm:grid-cols-2 lg:grid-cols-12 lg:py-20">
-          <div className="lg:col-span-4">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-8 py-8 sm:gap-14 sm:py-16 lg:grid-cols-12 lg:py-20">
+          <div className="col-span-2 lg:col-span-4">
             <Wordmark tone="light" />
-            <p className="mt-7 max-w-xs text-sm leading-relaxed text-cream/55">{site.tagline}. Créations personnalisées pour tous vos événements spéciaux, en Vendée.</p>
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-cream/55 sm:mt-7">{site.tagline}. Créations personnalisées pour tous vos événements spéciaux, en Vendée.</p>
           </div>
 
           <div className="lg:col-span-2">
             <p className="eyebrow text-gold-light/80">Navigation</p>
-            <ul className="mt-6 space-y-3 text-sm">
+            <ul className="mt-4 space-y-2 text-sm sm:mt-6 sm:space-y-3">
               {[
                 nav[0],
                 ...categories.map((category) => ({ label: category.title, href: category.href })),
@@ -53,7 +53,7 @@ export function Footer() {
 
           <div className="lg:col-span-3">
             <p className="eyebrow text-gold-light/80">Contact</p>
-            <address className="mt-6 space-y-3 text-sm not-italic leading-relaxed text-cream/65">
+            <address className="mt-4 space-y-2 sm:mt-6 sm:space-y-3 text-sm not-italic leading-relaxed text-cream/65">
               <p>
                 {contact.addressLines.map((line) => (
                   <span key={line} className="block">
@@ -74,16 +74,16 @@ export function Footer() {
             </address>
           </div>
 
-          <div className="lg:col-span-3">
+          <div className="col-span-2 lg:col-span-3">
             <p className="eyebrow text-gold-light/80">Suivez-nous</p>
-            <ul className="mt-6 space-y-3 text-sm">
+            <ul className="mt-4 flex flex-wrap gap-2 text-sm sm:mt-6 sm:block sm:space-y-3">
               {socials.map((social) => (
                 <li key={social.label}>
                   <a
                     href={social.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="group flex items-center justify-between gap-4 border-b border-cream/10 pb-3 text-cream/65 transition-colors hover:text-cream"
+                    className="group flex items-center justify-between gap-4 border-b border-cream/10 pb-3 text-cream/65 transition-colors hover:text-cream max-sm:gap-2 max-sm:rounded-full max-sm:border max-sm:px-4 max-sm:py-2"
                   >
                     {social.label}
                     <span aria-hidden className="transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
@@ -96,7 +96,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-4 border-t border-cream/10 py-8 text-xs text-cream/40 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-2 border-t border-cream/10 py-5 text-xs sm:gap-4 sm:py-8 text-cream/40 sm:flex-row sm:items-center sm:justify-between">
           <p>
             &copy; {year} {site.name}. Tous droits réservés.
           </p>

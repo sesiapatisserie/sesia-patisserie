@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 type Variant = "primary" | "outline" | "light" | "glass" | "ghost";
 
 const base =
-  "group inline-flex items-center justify-center gap-3 rounded-full px-8 py-4 text-[0.74rem] font-medium uppercase tracking-[0.2em] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]";
+  "group inline-flex items-center justify-center gap-3 rounded-full px-7 py-3.5 text-[0.74rem] sm:px-8 sm:py-4 font-medium uppercase tracking-[0.2em] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]";
 
 const variants: Record<Variant, string> = {
   primary: "bg-ink text-cream hover:bg-gold-dark",

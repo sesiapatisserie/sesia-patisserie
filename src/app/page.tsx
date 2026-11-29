@@ -26,7 +26,7 @@ export default function HomePage() {
   return (
     <>
       {/* Ouverture */}
-      <section className="relative overflow-hidden bg-cream pt-32 pb-20 lg:flex lg:min-h-svh lg:items-center lg:pt-28 lg:pb-16">
+      <section className="relative overflow-hidden bg-cream pt-32 pb-10 sm:pb-16 lg:flex lg:min-h-svh lg:items-center lg:pt-28 lg:pb-16">
         <div
           aria-hidden
           className="pointer-events-none absolute -right-48 -top-40 h-[46rem] w-[46rem] rounded-full opacity-70 blur-3xl"
@@ -39,7 +39,7 @@ export default function HomePage() {
         />
 
         <div className="container-page relative">
-          <div className="grid items-center gap-16 lg:grid-cols-12 lg:gap-10">
+          <div className="grid items-center gap-10 sm:gap-16 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-6">
               <p
                 className="eyebrow flex items-center gap-4 text-gold-dark"
@@ -49,20 +49,20 @@ export default function HomePage() {
                 {hero.eyebrow}
               </p>
               <h1
-                className="mt-7 text-[clamp(2.9rem,6.4vw,5.9rem)] leading-[0.98] text-ink"
+                className="mt-5 text-[clamp(2.4rem,6.4vw,5.9rem)] sm:mt-7 leading-[0.98] text-ink"
                 style={{ animation: "fade-up 1.2s cubic-bezier(0.22,1,0.36,1) 280ms both" }}
               >
                 Créations personnalisées pour tous vos{" "}
                 <em className="text-gold-dark">événements spéciaux</em>
               </h1>
               <p
-                className="mt-8 max-w-md text-[1.0625rem] leading-[1.8] text-ink-500"
+                className="mt-4 max-w-md text-[1rem] leading-[1.7] text-ink-500 sm:mt-8 sm:text-[1.0625rem] sm:leading-[1.8]"
                 style={{ animation: "fade-up 1.2s cubic-bezier(0.22,1,0.36,1) 420ms both" }}
               >
                 {hero.text}
               </p>
               <div
-                className="mt-11 flex flex-col gap-4 sm:flex-row"
+                className="mt-6 flex flex-col gap-3 sm:mt-11 sm:flex-row sm:gap-4"
                 style={{ animation: "fade-up 1.2s cubic-bezier(0.22,1,0.36,1) 540ms both" }}
               >
                 <Button href={hero.primaryCta.href}>{hero.primaryCta.label}</Button>
@@ -73,7 +73,7 @@ export default function HomePage() {
             </div>
 
             <div
-              className="relative mx-auto w-full max-w-xl lg:col-span-6 lg:max-w-none"
+              className="relative mx-auto w-full max-w-[17rem] pb-6 sm:max-w-xl sm:pb-0 lg:col-span-6 lg:max-w-none"
               style={{ animation: "fade-in 1.6s cubic-bezier(0.22,1,0.36,1) 250ms both" }}
             >
               <div className="relative ml-auto aspect-[4/5] w-[78%] overflow-hidden rounded-t-full rounded-b-[2rem] shadow-[0_60px_100px_-60px_rgba(27,22,19,0.6)]">
@@ -135,23 +135,23 @@ export default function HomePage() {
       <NoelBanner />
 
       {/* Nos produits */}
-      <section className="bg-cream py-24 lg:py-36">
+      <section className="bg-cream py-10 sm:py-20 lg:py-36">
         <div className="container-page">
-          <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
+          <div className="grid gap-4 sm:gap-10 lg:grid-cols-12 lg:items-end">
             <SectionHeading eyebrow={productsIntro.eyebrow} title={productsIntro.title} className="lg:col-span-7" />
             <Reveal delay={150} className="lg:col-span-5">
-              <p className="text-[1.0625rem] leading-[1.8] text-ink-500">{productsIntro.text}</p>
+              <p className="text-[1rem] leading-[1.7] text-ink-500 sm:text-[1.0625rem] sm:leading-[1.8]">{productsIntro.text}</p>
             </Reveal>
           </div>
 
-          <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:mt-20 lg:grid-cols-3">
+          <div className="mt-6 grid gap-3 sm:mt-16 sm:gap-5 sm:grid-cols-2 lg:mt-20 lg:grid-cols-3">
             {categories.map((category, index) => (
               <Reveal key={category.slug} delay={index * 120} className={index === 2 ? "sm:col-span-2 lg:col-span-1" : undefined}>
                 <Link
                   href={category.href}
                   className={cn(
-                    "group relative block aspect-[3/4] overflow-hidden rounded-[1.75rem] bg-sand",
-                    index === 2 && "sm:aspect-[16/9] lg:aspect-[3/4]",
+                    "group relative block aspect-[4/3] overflow-hidden rounded-3xl bg-sand sm:rounded-[1.75rem]",
+                    index === 2 ? "sm:aspect-[16/9] lg:aspect-[3/4]" : "sm:aspect-[3/4]",
                   )}
                 >
                   <Image
@@ -169,10 +169,10 @@ export default function HomePage() {
                     </span>
                   ) : null}
 
-                  <div className="absolute inset-x-0 bottom-0 p-7 lg:p-8">
+                  <div className="absolute inset-x-0 bottom-0 p-4 sm:p-7 lg:p-8">
                     <p className="eyebrow text-[0.6rem] text-gold-light">{category.eyebrow}</p>
-                    <h3 className="mt-3 text-[2.2rem] leading-none text-cream">{category.title}</h3>
-                    <div className="mt-6 flex items-center justify-between border-t border-cream/20 pt-5">
+                    <h3 className="mt-2 text-[1.8rem] leading-none text-cream sm:mt-3 sm:text-[2.2rem]">{category.title}</h3>
+                    <div className="mt-3 flex items-center justify-between border-t border-cream/20 pt-3 sm:mt-6 sm:pt-5">
                       <span className="text-sm text-cream/80">{category.priceFrom}</span>
                       <span className="flex h-10 w-10 items-center justify-center rounded-full border border-cream/30 text-cream transition-all duration-500 group-hover:border-cream group-hover:bg-cream group-hover:text-ink">
                         <span aria-hidden>&rarr;</span>
@@ -187,22 +187,22 @@ export default function HomePage() {
       </section>
 
       {/* Présence locale */}
-      <section className="bg-cream pb-24 lg:pb-36">
+      <section className="bg-cream pb-10 sm:pb-20 lg:pb-36">
         <div className="container-page">
-          <div className="grid gap-12 rounded-[2rem] bg-sand/70 p-8 sm:p-12 lg:grid-cols-12 lg:gap-16 lg:p-16">
+          <div className="grid gap-4 rounded-3xl bg-sand/70 p-5 sm:gap-12 sm:rounded-[2rem] sm:p-12 lg:grid-cols-12 lg:gap-16 lg:p-16">
             <div className="lg:col-span-5">
               <SectionHeading eyebrow={localPresence.eyebrow} title={localPresence.title} />
             </div>
             <div className="lg:col-span-7 lg:pt-3">
               {localPresence.paragraphs.map((paragraph, index) => (
                 <Reveal key={paragraph} delay={index * 90}>
-                  <p className={cn("text-[1.0625rem] leading-[1.85] text-ink-700/85", index > 0 && "mt-5")}>{paragraph}</p>
+                  <p className={cn("text-[0.95rem] leading-[1.7] text-ink-700/85 sm:text-[1.0625rem] sm:leading-[1.85]", index > 0 && "mt-3 sm:mt-5")}>{paragraph}</p>
                 </Reveal>
               ))}
               <Reveal delay={200}>
-                <ul className="mt-8 flex flex-wrap gap-2">
+                <ul className="mt-5 flex flex-wrap gap-2 sm:mt-8">
                   {localPresence.keywords.map((keyword) => (
-                    <li key={keyword} className="rounded-full border border-ink/12 bg-cream-50 px-4 py-2 text-[0.82rem] text-ink-700">
+                    <li key={keyword} className="rounded-full border border-ink/12 bg-cream-50 px-3 py-1.5 text-[0.78rem] text-ink-700 sm:px-4 sm:py-2 sm:text-[0.82rem]">
                       {keyword}
                     </li>
                   ))}
@@ -214,11 +214,11 @@ export default function HomePage() {
       </section>
 
       {/* Best-seller */}
-      <section className="overflow-hidden bg-cream-50 py-24 lg:py-36">
-        <div className="container-page grid items-center gap-16 lg:grid-cols-12 lg:gap-20">
+      <section className="overflow-hidden bg-cream-50 py-10 sm:py-20 lg:py-36">
+        <div className="container-page grid items-center gap-8 sm:gap-16 lg:grid-cols-12 lg:gap-20">
           <div className="relative lg:col-span-6">
             <Reveal>
-              <div className="relative aspect-[4/5] w-[82%] overflow-hidden rounded-t-full rounded-b-[1.75rem]">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl sm:aspect-[4/5] sm:w-[82%] sm:rounded-t-full sm:rounded-b-[1.75rem]">
                 <Image
                   src={photos.numberCakeChocolatCitron.src}
                   alt={photos.numberCakeChocolatCitron.alt}
@@ -228,7 +228,7 @@ export default function HomePage() {
                 />
               </div>
             </Reveal>
-            <Reveal delay={200} className="absolute -bottom-10 right-0 w-[46%]">
+            <Reveal delay={200} className="absolute -bottom-10 right-0 hidden w-[46%] sm:block">
               <div className="relative aspect-[3/4] overflow-hidden rounded-[1.5rem] border-[6px] border-cream-50 shadow-[0_30px_60px_-30px_rgba(27,22,19,0.5)]">
                 <Image
                   src={photos.numberCakeCaramel.src}
@@ -241,13 +241,13 @@ export default function HomePage() {
             </Reveal>
           </div>
 
-          <div className="mt-6 lg:col-span-6 lg:mt-0">
+          <div className="lg:col-span-6">
             <SectionHeading eyebrow={numberCakes.eyebrow} title="Le Number Cake, une explosion de saveurs" />
             <Reveal delay={150}>
-              <p className="mt-7 text-[1.0625rem] leading-[1.8] text-ink-500">{numberCakes.intro[1]}</p>
+              <p className="mt-4 text-[1rem] leading-[1.7] text-ink-500 sm:mt-7 sm:text-[1.0625rem] sm:leading-[1.8]">{numberCakes.intro[1]}</p>
             </Reveal>
             <Reveal delay={220}>
-              <ul className="mt-9 flex flex-wrap gap-2">
+              <ul className="mt-5 flex flex-wrap gap-2 sm:mt-9">
                 {numberCakes.flavors.map((flavor) => (
                   <li
                     key={flavor.name}
@@ -260,9 +260,9 @@ export default function HomePage() {
               </ul>
             </Reveal>
             <Reveal delay={300}>
-              <div className="mt-11 flex flex-wrap items-center gap-x-10 gap-y-6">
+              <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-4 sm:mt-11 sm:gap-x-10 sm:gap-y-6">
                 <p>
-                  <span className="font-display text-5xl text-ink">{numberCakes.prices[0].value}</span>
+                  <span className="font-display text-4xl text-ink sm:text-5xl">{numberCakes.prices[0].value}</span>
                   <span className="ml-2 text-sm text-ink-400">la part</span>
                 </p>
                 <Button href={numberCakes.href} variant="outline">
@@ -275,16 +275,16 @@ export default function HomePage() {
       </section>
 
       {/* La pâtissière */}
-      <section className="grain relative overflow-hidden bg-ink py-24 text-cream lg:py-36">
-        <div className="container-page relative z-10 grid items-center gap-14 lg:grid-cols-12 lg:gap-20">
+      <section className="grain relative overflow-hidden bg-ink py-10 text-cream sm:py-20 lg:py-36">
+        <div className="container-page relative z-10 grid items-center gap-6 sm:gap-14 lg:grid-cols-12 lg:gap-20">
           <Reveal className="lg:col-span-5">
-            <div className="relative mx-auto aspect-[4/5] max-w-md overflow-hidden rounded-[1.75rem] lg:max-w-none">
+            <div className="relative mx-auto aspect-[5/4] max-w-md overflow-hidden rounded-3xl sm:aspect-[4/5] sm:rounded-[1.75rem] lg:max-w-none">
               <Image
                 src={photos.chloeSourire.src}
                 alt={photos.chloeSourire.alt}
                 fill
                 sizes="(min-width: 1024px) 40vw, 90vw"
-                className="object-cover"
+                className="object-cover object-[center_30%]"
               />
             </div>
           </Reveal>
@@ -292,15 +292,15 @@ export default function HomePage() {
           <div className="lg:col-span-7">
             <SectionHeading eyebrow={about.title} title="Chloé, la main derrière chaque création" tone="light" />
             <Reveal delay={150}>
-              <p className="mt-8 font-display text-[1.7rem] italic leading-snug text-cream/90">« {about.signature} »</p>
+              <p className="mt-4 font-display text-[1.3rem] italic leading-snug text-cream/90 sm:mt-8 sm:text-[1.7rem]">« {about.signature} »</p>
             </Reveal>
             <Reveal delay={220}>
-              <p className="mt-8 max-w-xl text-[1.0625rem] leading-[1.8] text-cream/65">
+              <p className="mt-4 max-w-xl text-[0.95rem] leading-[1.7] text-cream/65 sm:mt-8 sm:text-[1.0625rem] sm:leading-[1.8]">
                 {about.lead} CAP pâtissier, CAP chocolatier-confiseur et une année en Italie dans de grands hôtels.
               </p>
             </Reveal>
             <Reveal delay={300}>
-              <Button href="/a-propos" variant="glass" className="mt-11">
+              <Button href="/a-propos" variant="glass" className="mt-6 sm:mt-11">
                 Découvrir son parcours
               </Button>
             </Reveal>
@@ -309,9 +309,9 @@ export default function HomePage() {
       </section>
 
       {/* Aperçu du portfolio */}
-      <section className="bg-cream py-24 lg:py-36">
+      <section className="bg-cream py-10 sm:py-20 lg:py-36">
         <div className="container-page">
-          <div className="flex flex-col justify-between gap-8 sm:flex-row sm:items-end">
+          <div className="flex flex-col justify-between gap-4 sm:gap-8 sm:flex-row sm:items-end">
             <SectionHeading eyebrow="Mes créations" title="Quelques douceurs récentes" />
             <Reveal delay={150}>
               <Button href="/portfolio" variant="outline">
@@ -320,7 +320,7 @@ export default function HomePage() {
             </Reveal>
           </div>
 
-          <div className="mt-14 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4 lg:grid-rows-2">
+          <div className="mt-6 sm:mt-14 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4 lg:grid-rows-2">
             {[
               { photo: photos.chloeDressage, className: "row-span-2 lg:col-span-2" },
               { photo: photos.tartesFraises, className: "aspect-square" },

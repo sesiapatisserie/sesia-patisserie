@@ -62,10 +62,10 @@ export function Header() {
         solid ? "border-b border-ink/8 bg-cream/85 backdrop-blur-xl" : "border-b border-transparent",
       )}
     >
-      {promo ? (
+      {promo && !solid ? (
         <Link
           href="/noel"
-          className="block bg-ink px-4 py-2.5 text-center text-[0.68rem] font-medium uppercase tracking-[0.18em] text-cream transition-colors hover:bg-gold-dark"
+          className="block bg-ink px-3 py-2 text-center text-[0.62rem] font-medium uppercase tracking-[0.1em] text-cream sm:px-4 sm:py-2.5 sm:text-[0.68rem] sm:tracking-[0.18em] transition-colors hover:bg-gold-dark"
         >
           <span aria-hidden className="mr-2 text-gold-light">✦</span>
           {promo}
@@ -75,7 +75,7 @@ export function Header() {
       <div
         className={cn(
           "container-page flex items-center justify-between transition-[height] duration-500",
-          solid ? "h-18" : "h-22",
+          solid ? "h-16 sm:h-18" : "h-18 sm:h-22",
         )}
       >
         <Link href="/" aria-label="Sesia Pâtisserie — accueil" className="relative z-10 shrink-0">
@@ -206,7 +206,7 @@ export function Header() {
           open ? "visible opacity-100" : "invisible opacity-0",
         )}
       >
-        <nav aria-label="Navigation mobile" className="container-page flex min-h-full flex-col justify-between gap-12 pt-28 pb-10">
+        <nav aria-label="Navigation mobile" className="container-page flex min-h-full flex-col justify-between gap-8 pt-24 pb-8">
           <ul>
             {[...navItems, { label: "Commander", href: "/commander" }].map((item, index) => (
               <li
@@ -217,7 +217,7 @@ export function Header() {
                 <Link
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="flex items-baseline justify-between py-4 font-display text-[2.2rem] leading-none text-cream"
+                  className="flex items-baseline justify-between py-3 font-display text-[2rem] leading-none text-cream"
                 >
                   {item.label}
                   <span className="text-xs tracking-[0.2em] text-gold-light/60">0{index + 1}</span>
