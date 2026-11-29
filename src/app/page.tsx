@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/Button";
-import { FlavorSwatch } from "@/components/FlavorGrid";
 import { GoodToKnow } from "@/components/GoodToKnow";
 import { Marquee } from "@/components/Marquee";
 import { NoelBanner } from "@/components/NoelBanner";
@@ -26,7 +25,7 @@ export default function HomePage() {
   return (
     <>
       {/* Ouverture */}
-      <section className="relative overflow-hidden bg-cream pt-32 pb-20 lg:flex lg:min-h-svh lg:items-center lg:pt-28 lg:pb-16">
+      <section className="relative overflow-hidden bg-cream pt-32 pb-10 sm:pb-20 lg:flex lg:min-h-svh lg:items-center lg:pt-28 lg:pb-16">
         <div
           aria-hidden
           className="pointer-events-none absolute -right-48 -top-40 h-[46rem] w-[46rem] rounded-full opacity-70 blur-3xl"
@@ -39,7 +38,7 @@ export default function HomePage() {
         />
 
         <div className="container-page relative">
-          <div className="grid items-center gap-16 lg:grid-cols-12 lg:gap-10">
+          <div className="grid items-center gap-7 sm:gap-16 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-6">
               <p
                 className="eyebrow flex items-center gap-4 text-gold-dark"
@@ -49,20 +48,20 @@ export default function HomePage() {
                 {hero.eyebrow}
               </p>
               <h1
-                className="mt-7 text-[clamp(2.9rem,6.4vw,5.9rem)] leading-[0.98] text-ink"
+                className="mt-5 text-[clamp(2.7rem,6.4vw,5.9rem)] sm:mt-7 leading-[0.98] text-ink"
                 style={{ animation: "fade-up 1.2s cubic-bezier(0.22,1,0.36,1) 280ms both" }}
               >
                 Créations personnalisées pour tous vos{" "}
                 <em className="text-gold-dark">événements spéciaux</em>
               </h1>
               <p
-                className="mt-8 max-w-md text-[1.0625rem] leading-[1.8] text-ink-500"
+                className="mt-4 max-w-md text-[1.0625rem] leading-[1.7] text-ink-500 sm:mt-8 sm:leading-[1.8]"
                 style={{ animation: "fade-up 1.2s cubic-bezier(0.22,1,0.36,1) 420ms both" }}
               >
                 {hero.text}
               </p>
               <div
-                className="mt-11 flex flex-col gap-4 sm:flex-row"
+                className="mt-6 flex flex-col gap-3 sm:mt-11 sm:flex-row sm:gap-4"
                 style={{ animation: "fade-up 1.2s cubic-bezier(0.22,1,0.36,1) 540ms both" }}
               >
                 <Button href={hero.primaryCta.href}>{hero.primaryCta.label}</Button>
@@ -73,7 +72,7 @@ export default function HomePage() {
             </div>
 
             <div
-              className="relative mx-auto w-full max-w-xl lg:col-span-6 lg:max-w-none"
+              className="relative mx-auto w-full max-w-[20rem] pb-5 sm:max-w-xl sm:pb-0 lg:col-span-6 lg:max-w-none"
               style={{ animation: "fade-in 1.6s cubic-bezier(0.22,1,0.36,1) 250ms both" }}
             >
               <div className="relative ml-auto aspect-[4/5] w-[78%] overflow-hidden rounded-t-full rounded-b-[2rem] shadow-[0_60px_100px_-60px_rgba(27,22,19,0.6)]">
@@ -209,67 +208,6 @@ export default function HomePage() {
                 </ul>
               </Reveal>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Best-seller */}
-      <section className="overflow-hidden bg-cream-50 py-10 sm:py-20 lg:py-36">
-        <div className="container-page grid items-center gap-8 sm:gap-16 lg:grid-cols-12 lg:gap-20">
-          <div className="relative hidden sm:block lg:col-span-6">
-            <Reveal>
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl sm:aspect-[4/5] sm:w-[82%] sm:rounded-t-full sm:rounded-b-[1.75rem]">
-                <Image
-                  src={photos.numberCakeChocolatCitron.src}
-                  alt={photos.numberCakeChocolatCitron.alt}
-                  fill
-                  sizes="(min-width: 1024px) 40vw, 80vw"
-                  className="object-cover"
-                />
-              </div>
-            </Reveal>
-            <Reveal delay={200} className="absolute -bottom-10 right-0 hidden w-[46%] sm:block">
-              <div className="relative aspect-[3/4] overflow-hidden rounded-[1.5rem] border-[6px] border-cream-50 shadow-[0_30px_60px_-30px_rgba(27,22,19,0.5)]">
-                <Image
-                  src={photos.numberCakeCaramel.src}
-                  alt={photos.numberCakeCaramel.alt}
-                  fill
-                  sizes="(min-width: 1024px) 22vw, 45vw"
-                  className="object-cover"
-                />
-              </div>
-            </Reveal>
-          </div>
-
-          <div className="lg:col-span-6">
-            <SectionHeading eyebrow={numberCakes.eyebrow} title="Le Number Cake, une explosion de saveurs" />
-            <Reveal delay={150}>
-              <p className="mt-4 text-[1rem] leading-[1.7] text-ink-500 sm:mt-7 sm:text-[1.0625rem] sm:leading-[1.8]">{numberCakes.intro[1]}</p>
-            </Reveal>
-            <Reveal delay={220}>
-              <ul className="mt-9 hidden flex-wrap gap-2 sm:flex">
-                {numberCakes.flavors.map((flavor) => (
-                  <li
-                    key={flavor.name}
-                    className="flex items-center gap-2.5 rounded-full border border-ink/10 bg-cream py-1.5 pl-1.5 pr-4 text-[0.85rem] text-ink-700"
-                  >
-                    <FlavorSwatch colors={flavor.colors} className="[&>span]:h-5 [&>span]:w-5 [&>span]:ring-2 [&>span+span]:-ml-2" />
-                    {flavor.name}
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-            <Reveal delay={300}>
-              <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-4 sm:mt-11 sm:gap-x-10 sm:gap-y-6">
-                <p>
-                  <span className="font-display text-4xl text-ink sm:text-5xl">{numberCakes.prices[0].value}</span>
-                  <span className="ml-2 text-sm text-ink-400">la part</span>
-                </p>
-                <Button href={numberCakes.href} variant="outline">
-                  Voir les parfums
-                </Button>
-              </div>
-            </Reveal>
           </div>
         </div>
       </section>

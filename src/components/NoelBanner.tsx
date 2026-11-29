@@ -44,17 +44,17 @@ export function NoelBanner() {
                 </div>
               </div>
 
-              <div className="relative mx-auto hidden w-full max-w-md grid-cols-2 gap-4 sm:grid lg:col-span-5">
-                <div className="relative aspect-[3/4] overflow-hidden rounded-t-full rounded-b-2xl">
+              <div className="relative order-first mx-auto grid w-full max-w-md grid-cols-2 gap-2 sm:order-none sm:gap-4 lg:col-span-5">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl sm:aspect-[3/4] sm:rounded-t-full sm:rounded-b-2xl">
                   <Image
-                    src={photos.noelChocolatChaud2.src}
-                    alt={photos.noelChocolatChaud2.alt}
+                    src={photos.noelCoffrets.src}
+                    alt={photos.noelCoffrets.alt}
                     fill
                     sizes="(min-width: 1024px) 18vw, 40vw"
-                    className="object-cover object-[center_60%]"
+                    className="object-cover object-[center_72%]"
                   />
                 </div>
-                <div className="relative mt-10 aspect-[3/4] overflow-hidden rounded-2xl">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl sm:mt-10 sm:aspect-[3/4]">
                   <Image
                     src={photos.noelDuo2.src}
                     alt={photos.noelDuo2.alt}
