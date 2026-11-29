@@ -4,6 +4,7 @@ import { Button } from "@/components/Button";
 import { NoelOrderForm } from "@/components/NoelOrderForm";
 import { NoelProducts } from "@/components/NoelProducts";
 import { Reveal } from "@/components/Reveal";
+import { noelDetails } from "@/content/noel-details";
 import { photos } from "@/content/site";
 import { noel } from "@/lib/noel";
 
@@ -86,6 +87,7 @@ export default function NoelPage() {
               id: product.id,
               name: product.name,
               priceCents: product.priceCents,
+              ...noelDetails[product.id],
               photos: [...productPhotos[product.id as keyof typeof productPhotos]],
             }))}
             note={noel.promo.banner.note}

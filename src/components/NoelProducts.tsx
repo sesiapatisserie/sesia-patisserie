@@ -6,7 +6,15 @@ import type { Photo } from "@/content/site";
 import { euro } from "@/lib/noel";
 import { Reveal } from "./Reveal";
 
-export type NoelProductItem = { id: string; name: string; priceCents: number; photos: Photo[] };
+export type NoelProductItem = {
+  id: string;
+  name: string;
+  priceCents: number;
+  photos: Photo[];
+  description?: string;
+  contentsTitle?: string;
+  contents?: string[];
+};
 
 /**
  * Les coffrets de Noël : une carte par produit (deux photos), et au clic une fiche
@@ -128,6 +136,7 @@ function ProductSheet({ item, note, onClose, onOrder }: { item: NoelProductItem;
           <span aria-hidden>&times;</span>
         </button>
 
+        <div className="max-h-[94svh] overflow-y-auto">
         <div className="relative">
           <div
             ref={track}
@@ -138,7 +147,7 @@ function ProductSheet({ item, note, onClose, onOrder }: { item: NoelProductItem;
             className="hide-scrollbar flex snap-x snap-mandatory overflow-x-auto"
           >
             {item.photos.map((photo, i) => (
-              <div key={photo.src} className="relative aspect-[4/5] max-h-[58svh] min-w-full snap-center bg-sand">
+              <div key={photo.src} className="relative aspect-[4/5] max-h-[46svh] min-w-full snap-center bg-sand sm:max-h-[58svh]">
                 <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 640px) 32rem, 100vw" className="object-cover" priority={i === 0} />
               </div>
             ))}
@@ -168,7 +177,21 @@ function ProductSheet({ item, note, onClose, onOrder }: { item: NoelProductItem;
             <h2 className="text-[1.35rem] leading-tight text-ink sm:text-[1.7rem]">{item.name}</h2>
             <p className="shrink-0 font-display text-2xl text-gold-dark">{euro(item.priceCents)}</p>
           </div>
-          <p className="mt-2 text-[0.85rem] text-ink-500">{note}</p>
+          {item.description ? <p className="mt-3 text-[0.95rem] leading-relaxed text-ink-700">{item.description}</p> : null}
+          {item.contents?.length ? (
+            <div className="mt-4 rounded-2xl bg-cream-50 p-4">
+              <p className="eyebrow text-gold-dark">{item.contentsTitle ?? "Ce que contient le coffret"}</p>
+              <ul className="mt-3 space-y-2 text-[0.9rem] text-ink-700">
+                {item.contents.map((line) => (
+                  <li key={line} className="flex gap-3">
+                    <span aria-hidden className="mt-[0.55em] h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />
+                    {line}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+          <p className="mt-4 text-[0.85rem] text-ink-500">{note}</p>
           <button
             type="button"
             onClick={onOrder}
@@ -177,6 +200,7 @@ function ProductSheet({ item, note, onClose, onOrder }: { item: NoelProductItem;
             Commander ce coffret
             <span aria-hidden>&rarr;</span>
           </button>
+        </div>
         </div>
       </div>
     </div>
