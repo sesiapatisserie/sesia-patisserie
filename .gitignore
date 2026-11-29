@@ -26,3 +26,7 @@ tsconfig.tsbuildinfo
 
 # Photos optimisées, générées au build (scripts/optimize-images.mjs)
 public/img/
+
+# Fichiers locaux de wrangler dev (e-mails simulés, état local)
+.wrangler/
+.dev.vars

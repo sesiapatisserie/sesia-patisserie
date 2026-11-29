@@ -3,6 +3,7 @@
   // Les fichiers public/_redirects et public/_headers sont pris en charge.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "sesia-patisserie",
+  "keep_vars": true,
   "main": "worker/index.js",
   "compatibility_date": "2025-09-01",
   "assets": {
@@ -15,6 +16,10 @@
   // Cloudflare Email Routing : l'adresse de destination doit être vérifiée
   // (Email > Email Routing > Destination addresses).
   "send_email": [{ "name": "EMAIL", "destination_address": "sesiapatisserie@gmail.com" }],
+  // Base D1 des coffrets de Noël : stock et commandes en cours de paiement. Les tables sont
+  // créées automatiquement au premier appel. Voir le README (« Coffrets de Noël ») pour la
+  // créer et pour ajouter les secrets SUMUP_API_KEY et SUMUP_MERCHANT_CODE.
+  "d1_databases": [{ "binding": "DB", "database_name": "sesia-noel", "database_id": "9a3b7bdc-307f-4423-805f-1da23031ccc7" }],
   "vars": {
     "MAIL_FROM": "commandes@sesia-patisserie.com",
     "MAIL_TO": "sesiapatisserie@gmail.com"

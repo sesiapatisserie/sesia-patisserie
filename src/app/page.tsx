@@ -5,6 +5,7 @@ import { Button } from "@/components/Button";
 import { FlavorSwatch } from "@/components/FlavorGrid";
 import { GoodToKnow } from "@/components/GoodToKnow";
 import { Marquee } from "@/components/Marquee";
+import { NoelBanner } from "@/components/NoelBanner";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
 import { cn } from "@/lib/utils";
@@ -129,6 +130,9 @@ export default function HomePage() {
       </section>
 
       <Marquee items={numberCakes.flavors.map((flavor) => flavor.name)} />
+
+      {/* Noël : encart temporaire, voir src/content/noel.json (active, promoUntil) */}
+      <NoelBanner />
 
       {/* Nos produits */}
       <section className="bg-cream py-24 lg:py-36">

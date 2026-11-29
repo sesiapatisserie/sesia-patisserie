@@ -9,7 +9,10 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "prebuild": "node scripts/optimize-images.mjs"
+    "prebuild": "node scripts/optimize-images.mjs",
+    "test": "node --test worker/noel.test.mjs",
+    "mock:sumup": "node scripts/mock-sumup.mjs",
+    "deploy:test": "npm run build && npx wrangler@4 deploy -c wrangler.test.jsonc"
   },
   "dependencies": {
     "next": "16.3.5",

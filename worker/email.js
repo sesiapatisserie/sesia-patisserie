@@ -3,7 +3,7 @@
  * Fichier sans dépendance (testable sous Node) : worker/index.js l'envoie.
  */
 
-const BRAND = {
+export const BRAND = {
   name: "Sesia Pâtisserie",
   site: "sesia-patisserie.com",
   ink: "#1b1613",
@@ -14,8 +14,8 @@ const BRAND = {
   muted: "#6c5f55",
 };
 
-const SERIF = "Georgia,'Times New Roman',serif";
-const SANS = "Arial,Helvetica,sans-serif";
+export const SERIF = "Georgia,'Times New Roman',serif";
+export const SANS = "Arial,Helvetica,sans-serif";
 
 export const escapeHtml = (value) =>
   String(value ?? "")
@@ -34,14 +34,14 @@ export const clean = (value, max = 200) =>
 
 export const isEmail = (value) => /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[^\s@<>"',;]{2,}$/.test(value);
 
-const toBase64 = (text) => {
+export const toBase64 = (text) => {
   const bytes = new TextEncoder().encode(text);
   let binary = "";
   for (const byte of bytes) binary += String.fromCharCode(byte);
   return btoa(binary);
 };
 
-const wrap76 = (text) => text.replace(/(.{76})/g, "$1\r\n");
+export const wrap76 = (text) => text.replace(/(.{76})/g, "$1\r\n");
 
 /** En-tête encodé RFC 2047, découpé en mots de 75 caractères maximum. */
 export function encodeHeader(text) {
@@ -93,18 +93,18 @@ export function parseOrder(raw) {
   return { data };
 }
 
-const sectionTitle = (text) =>
+export const sectionTitle = (text) =>
   `<div style="font:600 11px/1 ${SANS};letter-spacing:.3em;text-transform:uppercase;color:${BRAND.ink};padding-bottom:6px;border-bottom:2px solid ${BRAND.ink}">${text}</div>`;
 
 const cellLabel = `padding:14px 0;border-bottom:1px solid #e7ddd0;font:600 11px/1.4 ${SANS};letter-spacing:.16em;text-transform:uppercase;color:${BRAND.muted};width:38%;vertical-align:top`;
 const cellValue = `padding:14px 0;border-bottom:1px solid #e7ddd0;font:400 16px/1.5 ${SERIF};color:${BRAND.ink};vertical-align:top`;
 
-const row = (label, valueHtml) =>
+export const row = (label, valueHtml) =>
   valueHtml
     ? `<tr><td style="${cellLabel}">${escapeHtml(label)}</td><td style="${cellValue}">${valueHtml}</td></tr>`
     : "";
 
-function button(href, label, primary) {
+export function button(href, label, primary) {
   const style = primary
     ? `background:${BRAND.ink};color:#ffffff;border:1px solid ${BRAND.ink}`
     : `background:#ffffff;color:${BRAND.ink};border:1px solid #cdbfae`;

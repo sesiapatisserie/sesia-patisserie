@@ -1,0 +1,114 @@
+{
+  "_aide": "Source unique pour la page /noel ET pour le Worker (prix, créneaux, stock). Prix en centimes. « active » : INTERRUPTEUR GÉNÉRAL. false = le site redevient comme avant Noël (plus de bandeau, d'encart d'accueil, d'entrée de menu ; la page /noel affiche « terminé » ; les commandes sont refusées). opensAt / closesAt : dates ISO avec décalage horaire, ex. 2026-12-01T20:00:00+01:00 (heure de Paris en hiver) ; null = pas de limite. promoUntil : après cette date, bandeau, encart et menu disparaissent seuls et les commandes se ferment (sauf si closesAt est plus tôt). « stock » = quantité totale vendable ; « holdMinutes » = durée de réserve d'un panier non payé.",
+  "active": true,
+  "promoUntil": "2026-12-14T00:00:00+01:00",
+  "opensAt": null,
+  "closesAt": null,
+  "title": "Deux coffrets gourmands et artisanaux à offrir ou à partager",
+  "notice": [
+    "Les quantités étant limitées, les commandes seront traitées par ordre de réception.",
+    "Le paiement se fait en ligne, de façon sécurisée, à la fin de la commande : elle est confirmée dès qu'il est reçu.",
+    "À très bientôt !"
+  ],
+  "confirmation": "Je confirme que les informations renseignées sont exactes et que je viendrai récupérer ma commande au créneau sélectionné.",
+  "products": [
+    {
+      "id": "kit-chocolat-chaud",
+      "name": "Kit chocolat chaud orange & pop-corn",
+      "priceCents": 2990,
+      "maxPerOrder": 10,
+      "question": "Quel est le nombre de kits chocolat chaud orange & pop-corn souhaité ?",
+      "stock": 30
+    },
+    {
+      "id": "duo-pain-epices",
+      "name": "Duo mini pain d’épices & biscuits de Noël",
+      "priceCents": 1490,
+      "maxPerOrder": 10,
+      "question": "Quel est le nombre de duos mini pain d’épices & biscuits de Noël souhaité ?",
+      "stock": 20
+    }
+  ],
+  "pickups": [
+    {
+      "id": "essarts",
+      "place": "Les Essarts",
+      "slots": [
+        {
+          "id": "essarts-2026-12-01",
+          "date": "2026-12-01",
+          "label": "Mardi 1er décembre",
+          "time": "18h – 19h30"
+        },
+        {
+          "id": "essarts-2026-12-05",
+          "date": "2026-12-05",
+          "label": "Samedi 5 décembre",
+          "time": "14h – 17h"
+        },
+        {
+          "id": "essarts-2026-12-08",
+          "date": "2026-12-08",
+          "label": "Mardi 8 décembre",
+          "time": "18h – 19h30"
+        },
+        {
+          "id": "essarts-2026-12-12",
+          "date": "2026-12-12",
+          "label": "Samedi 12 décembre",
+          "time": "14h – 17h"
+        }
+      ]
+    },
+    {
+      "id": "landeronde",
+      "place": "Landeronde",
+      "slots": [
+        {
+          "id": "landeronde-2026-12-02",
+          "date": "2026-12-02",
+          "label": "Mercredi 2 décembre",
+          "time": "18h – 19h30"
+        },
+        {
+          "id": "landeronde-2026-12-09",
+          "date": "2026-12-09",
+          "label": "Mercredi 9 décembre",
+          "time": "18h – 19h30"
+        },
+        {
+          "id": "landeronde-2026-12-13",
+          "date": "2026-12-13",
+          "label": "Dimanche 13 décembre",
+          "time": "14h – 17h"
+        }
+      ]
+    }
+  ],
+  "successTitle": "Merci pour votre commande !",
+  "successText": [
+    "Votre paiement a bien été reçu et votre commande est confirmée.",
+    "Rendez-vous au créneau de retrait choisi pour récupérer vos gourmandises de Noël.",
+    "Merci pour votre confiance et à très bientôt !"
+  ],
+  "holdMinutes": 30,
+  "pendingText": "Nous vérifions votre paiement auprès de la banque, cela ne prend que quelques secondes.",
+  "failedText": "Le paiement n'a pas abouti et vous n'avez pas été débité. Vous pouvez recommencer votre commande.",
+  "soldOutText": "Il n'en reste plus assez pour cette commande.",
+  "promo": {
+    "barSoon": "Coffrets de Noël · ouverture des commandes {when}",
+    "barOpen": "Coffrets de Noël · quantités limitées, commandez dès maintenant",
+    "banner": {
+      "eyebrow": "Édition de Noël",
+      "title": "Deux coffrets gourmands à offrir ou à partager",
+      "text": "Un kit chocolat chaud orange & pop-corn et un duo mini pain d’épices & biscuits de Noël, à offrir ou à partager. Quantités limitées.",
+      "cta": "Découvrir les coffrets",
+      "note": "Retrait à Landeronde et aux Essarts"
+    },
+    "closed": {
+      "title": "Les coffrets de Noël sont terminés",
+      "text": "Merci à toutes et à tous ! Rendez-vous l'année prochaine. En attendant, pour un gâteau ou des mignardises sur mesure, c'est par ici."
+    }
+  },
+  "contactPhone": "07 81 55 86 07"
+}

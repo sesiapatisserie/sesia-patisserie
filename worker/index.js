@@ -5,23 +5,8 @@
  */
 import { EmailMessage } from "cloudflare:email";
 import { buildIcs, buildMime, formatReceivedAt, parseOrder } from "./email.js";
-
-const json = (body, status = 200) =>
-  new Response(JSON.stringify(body), {
-    status,
-    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
-  });
-
-/** Origines autorisées à appeler l'API : le site lui-même et l'adresse de test workers.dev. */
-const isAllowedOrigin = (origin, host) => {
-  if (!origin) return true;
-  try {
-    const { hostname } = new URL(origin);
-    return hostname === host || hostname.endsWith("sesia-patisserie.com") || hostname.endsWith(".workers.dev");
-  } catch {
-    return false;
-  }
-};
+import { isAllowedOrigin, json } from "./http.js";
+import { handleNoel } from "./noel-pay.js";
 
 async function handleContact(request, env) {
   const url = new URL(request.url);
@@ -81,10 +66,18 @@ function handleAgenda(request) {
 
 const worker = {
   async fetch(request, env) {
-    const { pathname } = new URL(request.url);
+    const { pathname, hostname } = new URL(request.url);
     if (pathname === "/api/contact") return handleContact(request, env);
     if (pathname === "/api/agenda") return handleAgenda(request);
-    return env.ASSETS.fetch(request);
+    if (pathname === "/api/noel" || pathname.startsWith("/api/noel/")) return handleNoel(request, env, { EmailMessage });
+    const response = await env.ASSETS.fetch(request);
+    // Adresses de test (*.workers.dev) : jamais indexées, pour ne pas concurrencer le vrai site.
+    if (hostname.endsWith(".workers.dev")) {
+      const copy = new Response(response.body, response);
+      copy.headers.set("X-Robots-Tag", "noindex, nofollow");
+      return copy;
+    }
+    return response;
   },
 };
 

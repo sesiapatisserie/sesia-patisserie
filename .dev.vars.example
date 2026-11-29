@@ -1,0 +1,10 @@
+# Secrets pour tester en local (wrangler dev) — copier en .dev.vars (ignoré par git).
+# Mode simulation, sans compte SumUp : lancer d'abord `npm run mock:sumup`.
+SUMUP_API_BASE=http://127.0.0.1:4010
+SUMUP_API_KEY=cle-de-test
+SUMUP_MERCHANT_CODE=MCTEST
+# E-mail de confirmation au client : faux Resend du serveur de simulation.
+RESEND_API_BASE=http://127.0.0.1:4010
+RESEND_API_KEY=cle-de-test
+# Mode bac à sable SumUp : supprimer SUMUP_API_BASE et renseigner la clé et le code
+# marchand du compte sandbox (me.sumup.com > Paramètres > Pour les développeurs).

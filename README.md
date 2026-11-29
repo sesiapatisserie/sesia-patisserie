@@ -133,3 +133,98 @@ direct (sans passer par le client mail), brancher une route API dans
 - `sitemap.xml` et `robots.txt` générés automatiquement.
 - Navigation au clavier, lien d'évitement, contrastes conformes, `prefers-reduced-motion`
   respecté, contenu entièrement lisible sans JavaScript.
+
+## Coffrets de Noël (paiement en ligne SumUp)
+
+Page `/noel` : commande de deux coffrets, avec paiement en ligne sur la page sécurisée de
+SumUp. Tant que `"active": true` dans `src/content/noel.json`, elle est mise en avant sur le site :
+**bandeau noir** au-dessus du menu, **encart** sur l'accueil (après le bandeau défilant) et entrée
+**« Noël »** dans le menu. Elle n'est pas dans le plan du site et reste `noindex` (page de saison).
+
+### Ce qui se passe quand un client commande
+
+1. Le formulaire envoie la commande au Worker (`POST /api/noel`), qui **recalcule le prix**
+   depuis `src/content/noel.json` (le navigateur n'est jamais cru), **réserve les coffrets**
+   dans une base D1 (le stock ne peut pas être dépassé, même avec 100 clients à la seconde) puis
+   crée le paiement chez SumUp.
+2. Le client paie sur la page SumUp (30 min de validité) et revient sur `/noel/merci`.
+3. Le Worker **relit toujours le paiement auprès de SumUp** avant de valider (la notification de
+   SumUp n'est pas signée, un faux appel ne peut donc rien valider), vérifie la référence, le montant
+   et la devise, puis envoie **un seul e-mail** « Commande de Noël payée » à la pâtisserie.
+4. Un panier non payé rend ses coffrets au stock après 35 minutes.
+
+### Régler les coffrets, le stock et l'heure d'ouverture
+
+Tout est dans `src/content/noel.json` : prix (en centimes), stock, créneaux de retrait, textes.
+Pour ouvrir les commandes à **20h pile** un jour donné, renseigner `opensAt` en heure de Paris :
+
+```json
+"opensAt": "2026-12-01T20:00:00+01:00"
+```
+
+Avant cette heure, la page affiche un compte à rebours et le **serveur refuse les commandes**, quelle
+que soit l'horloge du visiteur. Le formulaire s'ouvre tout seul à l'heure dite, sans recharger.
+`closesAt` ferme de la même façon. Le contenu de la page (coffrets, prix) reste lisible avant
+l'ouverture : pour la cacher aussi, ne publier qu'à 20h.
+
+### Mise en service (une seule fois)
+
+1. **SumUp** — se connecter sur <https://me.sumup.com>, puis *Paramètres → Pour les développeurs →
+   Toolkit → Clés API → Créer*. Copier la clé tout de suite (SumUp ne la réaffiche pas) et noter le
+   code marchand (du type `MCxxxxxx`).
+2. **Cloudflare** — *Workers & Pages → sesia-patisserie → Paramètres → Variables et secrets* :
+   ajouter deux **secrets** : `SUMUP_API_KEY` et `SUMUP_MERCHANT_CODE`. Ne jamais les mettre dans le code.
+3. **Base de données** — le binding `DB` est déclaré dans `wrangler.jsonc`. Si Cloudflare ne crée pas
+   la base tout seul au déploiement : `npx wrangler d1 create sesia-noel`, puis ajouter
+   `"database_id": "<identifiant affiché>"` dans `wrangler.jsonc`. Les tables se créent seules.
+
+Tant que ces secrets manquent, `/api/noel` répond « paiement indisponible » : rien ne casse.
+
+### Tester sans argent
+
+- **Sans compte SumUp** : `cp .dev.vars.example .dev.vars`, puis dans trois terminaux
+  `npm run mock:sumup`, `npm run build`, `npx wrangler dev`. Ouvrir <http://127.0.0.1:8787/noel> : le
+  faux SumUp propose « Payer », « Échec » et « Expirer ».
+- **Bac à sable SumUp** : créer un compte test dans *Paramètres développeur → Sandboxes*, mettre sa
+  clé et son code marchand dans `.dev.vars` (supprimer `SUMUP_API_BASE`) et payer avec les cartes de test
+  de la [documentation](https://developer.sumup.com/online-payments/testing/).
+- **Logique du Worker** : `npm test`.
+
+### Après la vente
+
+- Les commandes (nom, téléphone, e-mail) sont conservées dans la base D1. Une fois les coffrets
+  remis, les supprimer : `npx wrangler d1 execute sesia-noel --remote --command "DELETE FROM orders"`.
+- Un remboursement se fait dans SumUp ; il ne remet pas le coffret en stock (à ajuster dans `stock`).
+- Mentionner ce traitement dans les mentions légales (paiement via SumUp, conservation limitée).
+
+### Tester en ligne avant la mise en production
+
+Un **second Worker, totalement séparé du vrai site** (`wrangler.test.jsonc` : autre nom, autre base
+de données, adresse en `*.workers.dev` jamais indexée par Google). Le domaine `sesia-patisserie.com`
+et le site en ligne ne sont pas touchés.
+
+```bash
+npx wrangler login          # une fois : ouvre le navigateur pour autoriser le compte Cloudflare
+npm run deploy:test         # construit le site et le publie sur l'adresse de test affichée
+```
+
+1. Si Cloudflare ne crée pas la base de test tout seul : `npx wrangler d1 create sesia-noel-test`, puis
+   ajouter `"database_id": "<identifiant affiché>"` dans `wrangler.test.jsonc` et relancer.
+2. Dans Cloudflare : *Workers & Pages → sesia-patisserie-test → Paramètres → Variables et secrets* :
+   ajouter `SUMUP_API_KEY` et `SUMUP_MERCHANT_CODE` du **compte bac à sable SumUp** (*Paramètres développeur →
+   Sandboxes*). Aucun vrai paiement : utiliser les cartes de test SumUp.
+3. Ouvrir l'adresse de test : accueil (bandeau, encart, menu), `/noel`, commande complète, retour de paiement.
+   La commande de test envoie un **vrai e-mail** à `sesiapatisserie@gmail.com`.
+4. Quand tout est validé : fusionner la branche dans `main` (mise en production), puis remplacer les secrets du
+   vrai Worker par ceux du compte SumUp **réel**. Supprimer le Worker de test : `npx wrangler delete -c wrangler.test.jsonc`.
+
+### Après Noël : revenir au site actuel
+
+- **Automatique** : à la date `promoUntil` (14 décembre 2026, 0h), le bandeau, l'encart et l'entrée de menu
+  disparaissent seuls et les commandes se ferment. Aucun déploiement à faire.
+- **Définitif** : mettre `"active": false` dans `src/content/noel.json` et pousser. Le site redevient identique
+  à celui d'avant Noël (les 11 pages existantes sont inchangées, vérifié page par page) ; `/noel` affiche
+  « Les coffrets de Noël sont terminés » ; les commandes sont refusées. Les paiements déjà lancés se
+  terminent normalement.
+- **Nettoyage** : supprimer les données clients (commande de la section « Après la vente »), retirer les secrets SumUp.
+- **Noël suivant** : remettre `"active": true` et mettre à jour dates, stock et créneaux dans le même fichier.

@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { categories, contact, nav, socials } from "@/content/site";
 import { cn } from "@/lib/utils";
+import { promoBarText, promoEnded, noel } from "@/lib/noel";
 import { Wordmark } from "./Logo";
 
 /** Pages qui s'ouvrent sur un fond clair : l'en-tête y reste foncé dès le haut de page. */
@@ -14,6 +15,19 @@ export function Header() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  // Bandeau de Noël : texte et fin calculés à l'ouverture de la page (voir src/content/noel.json).
+  const [promo, setPromo] = useState<string | null>(null);
+  const [noelOver, setNoelOver] = useState(false);
+
+  useEffect(() => {
+    if (!noel.active) return;
+    const timer = window.setTimeout(() => {
+      const now = Date.now();
+      setPromo(promoEnded(now) ? null : promoBarText(now));
+      setNoelOver(promoEnded(now));
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -29,6 +43,8 @@ export function Header() {
     };
   }, [open]);
 
+  // L'entrée « Noël » du menu disparaît seule à la fin de la promotion.
+  const navItems = noelOver ? nav.filter((item) => item.href !== "/noel") : nav;
   const solid = scrolled && !open;
   const tone = open ? "light" : solid || lightTopRoutes.includes(pathname) ? "dark" : "light";
 
@@ -46,6 +62,16 @@ export function Header() {
         solid ? "border-b border-ink/8 bg-cream/85 backdrop-blur-xl" : "border-b border-transparent",
       )}
     >
+      {promo ? (
+        <Link
+          href="/noel"
+          className="block bg-ink px-4 py-2.5 text-center text-[0.68rem] font-medium uppercase tracking-[0.18em] text-cream transition-colors hover:bg-gold-dark"
+        >
+          <span aria-hidden className="mr-2 text-gold-light">✦</span>
+          {promo}
+          <span aria-hidden className="ml-2 inline-block">&rarr;</span>
+        </Link>
+      ) : null}
       <div
         className={cn(
           "container-page flex items-center justify-between transition-[height] duration-500",
@@ -57,7 +83,7 @@ export function Header() {
         </Link>
 
         <nav aria-label="Navigation principale" className="hidden items-center gap-10 lg:flex">
-          {nav.map((item) => {
+          {navItems.map((item) => {
             const active = isActive(item.href);
             const linkClass = cn(
               "relative flex items-center gap-1.5 py-2 text-[0.74rem] font-normal uppercase tracking-[0.2em] transition-colors duration-300",
@@ -182,7 +208,7 @@ export function Header() {
       >
         <nav aria-label="Navigation mobile" className="container-page flex min-h-full flex-col justify-between gap-12 pt-28 pb-10">
           <ul>
-            {[...nav, { label: "Commander", href: "/commander" }].map((item, index) => (
+            {[...navItems, { label: "Commander", href: "/commander" }].map((item, index) => (
               <li
                 key={item.href}
                 className="border-b border-cream/10"

@@ -6,6 +6,8 @@
  * composants.
  */
 
+import noelData from "./noel.json";
+
 export const site = {
   name: "Sesia Pâtisserie",
   shortName: "Sesia",
@@ -82,6 +84,11 @@ export const photos = {
   numberCakeCaramel: photo("number-cake-caramel", "Création vanille et caramel beurre salé", 1350, 1800),
   mignardisesPlateau: photo("mignardises-plateau", "Plateau de chouquettes, mini donuts et choux", 1012, 1800),
   mignardisesCoffret: photo("mignardises-coffret", "Coffret de mignardises : choux, mini donuts et crèmes", 1012, 1800),
+  noelChocolatChaud1: photo("noel-chocolat-chaud-1", "Chocolat chaud à l'orange nappé de pop-corn caramélisé, dans un mug devant le sapin", 1013, 1800),
+  noelChocolatChaud2: photo("noel-chocolat-chaud-2", "Mug de chocolat chaud orange et pop-corn caramélisé, tenu devant le sapin de Noël", 1013, 1800),
+  noelDuo1: photo("noel-duo-1", "Coffret kraft contenant un mini pain d'épices et des biscuits de Noël", 1350, 1800),
+  noelDuo2: photo("noel-duo-2", "Duo mini pain d'épices et biscuits de Noël en forme de renne, noué d'un ruban vert", 1350, 1800),
+  noelCoffrets: photo("noel-coffrets", "Pile de coffrets kraft de Noël, l'un ouvert sur la carte recette et le mug emballé", 1350, 1800),
 };
 
 /* -------------------------------------------------------------------------- */
@@ -391,6 +398,8 @@ export const nav = [
   },
   { label: "Portfolio", href: "/portfolio" },
   { label: "À propos", href: "/a-propos" },
+  // Entrée temporaire : disparaît quand src/content/noel.json → active vaut false.
+  ...(noelData.active ? [{ label: "Noël", href: "/noel" }] : []),
 ];
 
 /* -------------------------------------------------------------------------- */

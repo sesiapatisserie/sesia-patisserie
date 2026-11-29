@@ -1,0 +1,24 @@
+{
+  // ENVIRONNEMENT DE TEST, séparé du vrai site : autre Worker, autre base de données,
+  // adresse en *.workers.dev jamais indexée. Ne touche ni au domaine ni au Worker en production.
+  // Déploiement : npm run deploy:test  (voir le README, « Tester en ligne avant la mise en production »)
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sesia-patisserie-test",
+  "main": "worker/index.js",
+  "compatibility_date": "2025-09-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": ["/api/*"]
+  },
+  "send_email": [{ "name": "EMAIL", "destination_address": "sesiapatisserie@gmail.com" }],
+  // Base D1 de test (stock et commandes de test, sans lien avec celles du vrai site).
+  "d1_databases": [{ "binding": "DB", "database_name": "sesia-noel-test", "database_id": "c2000f6b-2bc2-4105-a4c2-862bb4f8cca7" }],
+  "vars": {
+    "MAIL_FROM": "commandes@sesia-patisserie.com",
+    "MAIL_TO": "sesiapatisserie@gmail.com"
+  }
+}
