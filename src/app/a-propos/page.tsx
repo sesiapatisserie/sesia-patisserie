@@ -54,7 +54,7 @@ export default function AProposPage() {
             </div>
           </div>
 
-          <div className="relative lg:col-span-6" style={{ animation: "fade-in 1.4s cubic-bezier(0.22,1,0.36,1) 200ms both" }}>
+          <div className="relative hidden sm:block lg:col-span-6" style={{ animation: "fade-in 1.4s cubic-bezier(0.22,1,0.36,1) 200ms both" }}>
             <div className="relative ml-auto aspect-[4/5] w-[62%] sm:w-[80%] overflow-hidden rounded-t-full rounded-b-[2rem] shadow-[0_50px_90px_-50px_rgba(27,22,19,0.55)]">
               <Image
                 src={photos.chloeApropos.src}
@@ -78,7 +78,7 @@ export default function AProposPage() {
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-32">
               <Reveal>
-                <div className="relative aspect-[4/3] overflow-hidden rounded-3xl sm:aspect-[3/4] sm:rounded-t-full sm:rounded-b-[1.75rem]">
+                <div className="relative aspect-[2/1] overflow-hidden rounded-3xl sm:aspect-[3/4] sm:rounded-t-full sm:rounded-b-[1.75rem]">
                   <Image
                     src={photos.chloeDressage.src}
                     alt={photos.chloeDressage.alt}
@@ -121,13 +121,13 @@ export default function AProposPage() {
       <section className="grain relative overflow-hidden bg-ink py-10 text-cream sm:py-20 lg:py-32">
         <div className="container-page relative z-10">
           <SectionHeading eyebrow="Parcours" title="Une formation exigeante" tone="light" />
-          <ol className="mt-6 grid gap-px sm:mt-16 overflow-hidden rounded-[1.75rem] bg-cream/10 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-[1.75rem] bg-cream/10 sm:mt-16 lg:grid-cols-4">
             {about.journey.map((step, index) => (
               <Reveal as="li" key={step.title} delay={index * 100} className="bg-ink">
-                <div className="flex h-full flex-col p-5 sm:p-8 lg:p-10">
+                <div className="flex h-full flex-col p-4 sm:p-8 lg:p-10">
                   <span className="font-display text-3xl italic text-gold-light/60 sm:text-5xl">0{index + 1}</span>
-                  <h3 className="mt-2 text-[1.4rem] leading-tight sm:mt-10 sm:text-[1.75rem]">{step.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-cream/60">{step.text}</p>
+                  <h3 className="mt-1.5 text-[1.1rem] leading-tight sm:mt-10 sm:text-[1.75rem]">{step.title}</h3>
+                  <p className="mt-1.5 text-[0.78rem] leading-snug text-cream/60 sm:mt-3 sm:text-sm sm:leading-relaxed">{step.text}</p>
                 </div>
               </Reveal>
             ))}
@@ -142,7 +142,7 @@ export default function AProposPage() {
             {[photos.dressagePoche, photos.chloeSourire, photos.tarteDressageMains, photos.tarteCitronDetail].map(
               (photo, index) => (
                 <Reveal key={photo.src} delay={index * 90} className={index % 2 ? "lg:mt-16" : undefined}>
-                  <div className="relative aspect-square overflow-hidden rounded-2xl bg-sand sm:aspect-[3/4]">
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-sand sm:aspect-[3/4]">
                     <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover" />
                   </div>
                 </Reveal>

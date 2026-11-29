@@ -22,10 +22,10 @@ export function FlavorSwatch({ colors, className }: { colors: Flavor["colors"]; 
 
 export function FlavorGrid({ flavors, accentInk }: { flavors: Flavor[]; accentInk: string }) {
   return (
-    <ul className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 lg:gap-5">
+    <ul className="grid grid-cols-2 gap-2 sm:gap-4 lg:grid-cols-3 lg:gap-5">
       {flavors.map((flavor, index) => (
         <Reveal as="li" key={flavor.name} delay={(index % 3) * 90}>
-          <article className="group flex h-full flex-col rounded-[1.6rem] border border-ink/[0.07] bg-cream-50 p-4 transition-all sm:p-7 duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-ink/15 hover:shadow-[0_28px_50px_-30px_rgba(27,22,19,0.4)] lg:p-8">
+          <article className="group flex h-full flex-col rounded-[1.6rem] border border-ink/[0.07] bg-cream-50 p-3 transition-all sm:p-7 duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-ink/15 hover:shadow-[0_28px_50px_-30px_rgba(27,22,19,0.4)] lg:p-8">
             <div className="flex items-start justify-between">
               <FlavorSwatch colors={flavor.colors} />
               <span className="font-display text-lg italic" style={{ color: accentInk }}>
@@ -33,10 +33,10 @@ export function FlavorGrid({ flavors, accentInk }: { flavors: Flavor[]; accentIn
               </span>
             </div>
 
-            <h3 className="mt-3 text-[1.45rem] leading-[1.1] text-ink sm:mt-7 sm:text-[1.85rem]">{flavor.name}</h3>
+            <h3 className="mt-2 text-[1.1rem] leading-[1.1] text-ink sm:mt-7 sm:text-[1.85rem]">{flavor.name}</h3>
 
             {flavor.notes?.length ? (
-              <ul className="mt-2.5 flex flex-wrap gap-1.5 sm:mt-4">
+              <ul className="mt-2.5 hidden flex-wrap gap-1.5 sm:mt-4 sm:flex">
                 {flavor.notes.map((note) => (
                   <li
                     key={note}
@@ -50,7 +50,7 @@ export function FlavorGrid({ flavors, accentInk }: { flavors: Flavor[]; accentIn
             ) : null}
 
             {flavor.description ? (
-              <p className="mt-3 text-[0.92rem] leading-[1.6] text-ink-700/85 sm:mt-5 sm:text-[1rem] sm:leading-[1.75]">{flavor.description}</p>
+              <p className="mt-1.5 line-clamp-4 text-[0.78rem] leading-[1.5] text-ink-700/85 sm:mt-5 sm:line-clamp-none sm:text-[1rem] sm:leading-[1.75]">{flavor.description}</p>
             ) : null}
           </article>
         </Reveal>

@@ -25,12 +25,12 @@ export default function CommanderPage() {
       {/* Étapes */}
       <section className="border-b border-ink/8 bg-cream-50">
         <div className="container-page">
-          <ol className="grid divide-y divide-ink/8 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+          <ol className="grid grid-cols-3 divide-x divide-ink/8">
             {orderPage.steps.map((step, index) => (
-              <Reveal as="li" key={step.title} delay={index * 100} className="py-4 sm:px-8 sm:py-8 sm:first:pl-0 sm:last:pr-0">
+              <Reveal as="li" key={step.title} delay={index * 100} className="px-2 py-3 first:pl-0 last:pr-0 sm:px-8 sm:py-8">
                 <p className="font-display text-sm italic text-gold">Étape 0{index + 1}</p>
-                <p className="mt-2 font-display text-2xl text-ink">{step.title}</p>
-                <p className="mt-1.5 text-sm leading-relaxed text-ink-500">{step.text}</p>
+                <p className="mt-1 font-display text-[1.05rem] leading-tight text-ink sm:mt-2 sm:text-2xl">{step.title}</p>
+                <p className="mt-1.5 hidden text-sm leading-relaxed text-ink-500 sm:block">{step.text}</p>
               </Reveal>
             ))}
           </ol>
@@ -42,7 +42,7 @@ export default function CommanderPage() {
           <div className="lg:col-span-8">
             <Reveal>
               <div className="rounded-3xl bg-cream-50 p-5 shadow-[0_30px_80px_-50px_rgba(27,22,19,0.35)] sm:p-10 lg:p-14">
-                <h2 className="text-4xl text-ink sm:text-5xl">{orderPage.title}</h2>
+                <h2 className="text-[1.9rem] leading-tight text-ink sm:text-5xl">{orderPage.title}</h2>
                 <p className="mt-4 text-[0.95rem] text-ink-500">Les champs marqués d&apos;un * sont obligatoires.</p>
                 <div className="mt-6 sm:mt-12">
                   <OrderForm />

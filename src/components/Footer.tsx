@@ -9,10 +9,10 @@ export function Footer() {
     <footer className="grain relative overflow-hidden bg-ink text-cream">
       <div className="container-page relative z-10">
         {/* Appel à l'action */}
-        <div className="flex flex-col items-start justify-between gap-6 border-b border-cream/10 py-10 sm:gap-10 sm:py-20 lg:flex-row lg:items-end lg:py-28">
+        <div className="flex flex-col items-start justify-between gap-4 border-b border-cream/10 py-6 sm:gap-10 sm:py-20 lg:flex-row lg:items-end lg:py-28">
           <div>
-            <p className="eyebrow text-gold-light">Une envie, un événement ?</p>
-            <p className="mt-4 max-w-3xl font-display text-[clamp(1.9rem,6vw,4.6rem)] sm:mt-6 leading-[1.02]">
+            <p className="eyebrow hidden text-gold-light sm:block">Une envie, un événement ?</p>
+            <p className="max-w-3xl font-display text-[clamp(1.5rem,6vw,4.6rem)] sm:mt-6 leading-[1.02]">
               Créons ensemble la pâtisserie <em className="text-gold-light">de votre moment</em>.
             </p>
           </div>
@@ -27,15 +27,15 @@ export function Footer() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 gap-x-6 gap-y-8 py-8 sm:gap-14 sm:py-16 lg:grid-cols-12 lg:py-20">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-5 py-5 sm:gap-14 sm:py-16 lg:grid-cols-12 lg:py-20">
           <div className="col-span-2 lg:col-span-4">
             <Wordmark tone="light" />
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-cream/55 sm:mt-7">{site.tagline}. Créations personnalisées pour tous vos événements spéciaux, en Vendée.</p>
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-cream/55 max-sm:hidden sm:mt-7">{site.tagline}. Créations personnalisées pour tous vos événements spéciaux, en Vendée.</p>
           </div>
 
-          <div className="lg:col-span-2">
+          <div className="col-span-2 lg:col-span-2">
             <p className="eyebrow text-gold-light/80">Navigation</p>
-            <ul className="mt-4 space-y-2 text-sm sm:mt-6 sm:space-y-3">
+            <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-sm sm:mt-6 sm:block sm:space-y-3">
               {[
                 nav[0],
                 ...categories.map((category) => ({ label: category.title, href: category.href })),
@@ -74,7 +74,7 @@ export function Footer() {
             </address>
           </div>
 
-          <div className="col-span-2 lg:col-span-3">
+          <div className="lg:col-span-3">
             <p className="eyebrow text-gold-light/80">Suivez-nous</p>
             <ul className="mt-4 flex flex-wrap gap-2 text-sm sm:mt-6 sm:block sm:space-y-3">
               {socials.map((social) => (

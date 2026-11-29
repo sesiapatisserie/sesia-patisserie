@@ -35,7 +35,7 @@ export default function CreationsPage() {
                 className="group grid overflow-hidden rounded-3xl transition-shadow sm:rounded-[2rem] duration-700 hover:shadow-[0_40px_80px_-50px_rgba(27,22,19,0.5)] lg:grid-cols-2"
                 style={{ backgroundColor: category.accent.bg }}
               >
-                <div className={cn("relative aspect-[16/9] overflow-hidden sm:aspect-[4/3] lg:aspect-auto lg:min-h-[34rem]", index % 2 === 1 && "lg:order-2")}>
+                <div className={cn("relative aspect-[2/1] overflow-hidden sm:aspect-[4/3] lg:aspect-auto lg:min-h-[34rem]", index % 2 === 1 && "lg:order-2")}>
                   <Image
                     src={category.cover.src}
                     alt={category.cover.alt}
@@ -55,7 +55,7 @@ export default function CreationsPage() {
                   <h2 className="mt-3 text-[2.2rem] leading-[1] text-ink sm:mt-5 sm:text-6xl">{category.title}</h2>
                   <p className="mt-3 max-w-md text-[0.95rem] leading-[1.65] text-ink-700/80 sm:mt-6 sm:text-[1.0625rem] sm:leading-[1.8]">{category.teaser}</p>
 
-                  <div className="mt-4 flex items-center gap-4 sm:mt-9">
+                  <div className="mt-9 hidden items-center gap-4 sm:flex">
                     <span className="flex -space-x-2" aria-hidden>
                       {category.flavors.slice(0, 6).map((flavor) => (
                         <FlavorSwatch key={flavor.name} colors={[flavor.colors[0]]} className="[&>span]:h-8 [&>span]:w-8 [&>span]:ring-2" />

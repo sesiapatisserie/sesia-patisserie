@@ -60,7 +60,7 @@ export function CategoryPage({ category }: { category: Category }) {
           </div>
 
           <div className="relative lg:col-span-6" style={{ animation: "fade-in 1.4s cubic-bezier(0.22,1,0.36,1) 200ms both" }}>
-            <div className="relative ml-auto aspect-[16/11] w-full overflow-hidden rounded-3xl sm:aspect-[4/5] sm:w-[86%] sm:rounded-t-full sm:rounded-b-[2rem] shadow-[0_50px_90px_-50px_rgba(27,22,19,0.55)]">
+            <div className="relative ml-auto aspect-[2/1] w-full overflow-hidden rounded-3xl sm:aspect-[4/5] sm:w-[86%] sm:rounded-t-full sm:rounded-b-[2rem] shadow-[0_50px_90px_-50px_rgba(27,22,19,0.55)]">
               <Image src={category.cover.src} alt={category.cover.alt} fill preload sizes="(min-width: 1024px) 42vw, 86vw" className="object-cover" />
             </div>
             {category.gallery[0] ? (
@@ -173,7 +173,7 @@ export function CategoryPage({ category }: { category: Category }) {
           <div className={cn("grid gap-3 sm:gap-5 lg:col-span-7", category.gallery.length > 1 ? "grid-cols-2" : "grid-cols-1")}>
             {(category.gallery.length > 1 ? [category.hero, ...category.gallery.slice(1, 4)] : [category.hero]).map((photo, index) => (
               <Reveal key={photo.src} delay={index * 90}>
-                <div className={cn("relative overflow-hidden rounded-[1.5rem] bg-sand", category.gallery.length > 1 ? "aspect-square" : "aspect-[4/3] h-full")}>
+                <div className={cn("relative overflow-hidden rounded-[1.5rem] bg-sand", category.gallery.length > 1 ? "aspect-[4/3] sm:aspect-square" : "aspect-[4/3] h-full")}>
                   <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1024px) 28vw, 50vw" className="object-cover transition-transform duration-[1.2s] hover:scale-[1.04]" />
                 </div>
               </Reveal>

@@ -73,7 +73,7 @@ export default function HomePage() {
             </div>
 
             <div
-              className="relative mx-auto w-full max-w-[17rem] pb-6 sm:max-w-xl sm:pb-0 lg:col-span-6 lg:max-w-none"
+              className="relative mx-auto hidden w-full max-w-xl sm:block lg:col-span-6 lg:max-w-none"
               style={{ animation: "fade-in 1.6s cubic-bezier(0.22,1,0.36,1) 250ms both" }}
             >
               <div className="relative ml-auto aspect-[4/5] w-[78%] overflow-hidden rounded-t-full rounded-b-[2rem] shadow-[0_60px_100px_-60px_rgba(27,22,19,0.6)]">
@@ -150,7 +150,7 @@ export default function HomePage() {
                 <Link
                   href={category.href}
                   className={cn(
-                    "group relative block aspect-[4/3] overflow-hidden rounded-3xl bg-sand sm:rounded-[1.75rem]",
+                    "group relative block aspect-[2/1] overflow-hidden rounded-3xl bg-sand sm:rounded-[1.75rem]",
                     index === 2 ? "sm:aspect-[16/9] lg:aspect-[3/4]" : "sm:aspect-[3/4]",
                   )}
                 >
@@ -170,9 +170,9 @@ export default function HomePage() {
                   ) : null}
 
                   <div className="absolute inset-x-0 bottom-0 p-4 sm:p-7 lg:p-8">
-                    <p className="eyebrow text-[0.6rem] text-gold-light">{category.eyebrow}</p>
-                    <h3 className="mt-2 text-[1.8rem] leading-none text-cream sm:mt-3 sm:text-[2.2rem]">{category.title}</h3>
-                    <div className="mt-3 flex items-center justify-between border-t border-cream/20 pt-3 sm:mt-6 sm:pt-5">
+                    <p className="eyebrow hidden text-[0.6rem] text-gold-light sm:block">{category.eyebrow}</p>
+                    <h3 className="text-[1.5rem] leading-none text-cream sm:mt-3 sm:text-[2.2rem]">{category.title}</h3>
+                    <div className="mt-2 flex items-center justify-between border-t border-cream/20 pt-2 sm:mt-6 sm:pt-5">
                       <span className="text-sm text-cream/80">{category.priceFrom}</span>
                       <span className="flex h-10 w-10 items-center justify-center rounded-full border border-cream/30 text-cream transition-all duration-500 group-hover:border-cream group-hover:bg-cream group-hover:text-ink">
                         <span aria-hidden>&rarr;</span>
@@ -216,7 +216,7 @@ export default function HomePage() {
       {/* Best-seller */}
       <section className="overflow-hidden bg-cream-50 py-10 sm:py-20 lg:py-36">
         <div className="container-page grid items-center gap-8 sm:gap-16 lg:grid-cols-12 lg:gap-20">
-          <div className="relative lg:col-span-6">
+          <div className="relative hidden sm:block lg:col-span-6">
             <Reveal>
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl sm:aspect-[4/5] sm:w-[82%] sm:rounded-t-full sm:rounded-b-[1.75rem]">
                 <Image
@@ -247,7 +247,7 @@ export default function HomePage() {
               <p className="mt-4 text-[1rem] leading-[1.7] text-ink-500 sm:mt-7 sm:text-[1.0625rem] sm:leading-[1.8]">{numberCakes.intro[1]}</p>
             </Reveal>
             <Reveal delay={220}>
-              <ul className="mt-5 flex flex-wrap gap-2 sm:mt-9">
+              <ul className="mt-9 hidden flex-wrap gap-2 sm:flex">
                 {numberCakes.flavors.map((flavor) => (
                   <li
                     key={flavor.name}
@@ -278,7 +278,7 @@ export default function HomePage() {
       <section className="grain relative overflow-hidden bg-ink py-10 text-cream sm:py-20 lg:py-36">
         <div className="container-page relative z-10 grid items-center gap-6 sm:gap-14 lg:grid-cols-12 lg:gap-20">
           <Reveal className="lg:col-span-5">
-            <div className="relative mx-auto aspect-[5/4] max-w-md overflow-hidden rounded-3xl sm:aspect-[4/5] sm:rounded-[1.75rem] lg:max-w-none">
+            <div className="relative mx-auto aspect-[2/1] max-w-md overflow-hidden rounded-3xl sm:aspect-[4/5] sm:rounded-[1.75rem] lg:max-w-none">
               <Image
                 src={photos.chloeSourire.src}
                 alt={photos.chloeSourire.alt}
@@ -322,11 +322,11 @@ export default function HomePage() {
 
           <div className="mt-6 sm:mt-14 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4 lg:grid-rows-2">
             {[
-              { photo: photos.chloeDressage, className: "row-span-2 lg:col-span-2" },
+              { photo: photos.chloeDressage, className: "aspect-square sm:aspect-auto sm:row-span-2 lg:col-span-2" },
               { photo: photos.tartesFraises, className: "aspect-square" },
               { photo: photos.numberCakesChocolat, className: "aspect-square" },
               { photo: photos.partTarteCitron, className: "aspect-square" },
-              { photo: photos.mignardisesPlateau, className: "aspect-square" },
+              { photo: photos.mignardisesPlateau, className: "hidden aspect-square sm:block" },
             ].map(({ photo, className }, index) => (
               <Reveal key={photo.src} delay={index * 90} className={className}>
                 <Link href="/portfolio" className="group relative block h-full overflow-hidden rounded-2xl bg-sand">

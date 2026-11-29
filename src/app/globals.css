@@ -199,3 +199,10 @@
 .hide-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* Téléphone : tout le site est un peu plus compact (les tailles sont en rem). */
+@media (max-width: 639px) {
+  html {
+    font-size: 14.5px;
+  }
+}
