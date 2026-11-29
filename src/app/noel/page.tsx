@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Button } from "@/components/Button";
 import { NoelOrderForm } from "@/components/NoelOrderForm";
+import { NoelProducts } from "@/components/NoelProducts";
 import { Reveal } from "@/components/Reveal";
 import { photos } from "@/content/site";
-import { euro, noel } from "@/lib/noel";
+import { noel } from "@/lib/noel";
 
 /**
  * Page de réservation des coffrets de Noël.
@@ -18,8 +19,8 @@ export const metadata: Metadata = {
 };
 
 const productPhotos = {
-  "kit-chocolat-chaud": { main: photos.noelCoffrets, second: photos.noelChocolatChaud2 },
-  "duo-pain-epices": { main: photos.noelDuo2, second: photos.noelDuo1 },
+  "kit-chocolat-chaud": [photos.noelCoffrets, photos.noelChocolatChaud2, photos.noelChocolatChaud1],
+  "duo-pain-epices": [photos.noelDuo2, photos.noelDuo1],
 } as const;
 
 /** Page affichée quand noel.json → active vaut false : plus de formulaire, un renvoi vers la commande sur mesure. */
@@ -80,33 +81,15 @@ export default function NoelPage() {
 
       <section className="bg-cream py-8 sm:py-16 lg:py-28">
         <div className="container-page">
-          <ul className="grid gap-4 sm:gap-8 md:grid-cols-2 lg:gap-12">
-            {noel.products.map((product, index) => {
-              const pictures = productPhotos[product.id as keyof typeof productPhotos];
-              return (
-                <Reveal as="li" key={product.id} delay={index * 120}>
-                  <article className="flex overflow-hidden rounded-3xl bg-cream-50 sm:block sm:rounded-[1.75rem] shadow-[0_30px_80px_-50px_rgba(27,22,19,0.35)]">
-                    <div className="relative aspect-[4/5] w-[38%] shrink-0 overflow-hidden bg-sand sm:w-auto">
-                      <Image
-                        src={pictures.main.src}
-                        alt={pictures.main.alt}
-                        fill
-                        sizes="(min-width: 1024px) 40vw, (min-width: 768px) 46vw, (min-width: 640px) 92vw, 40vw"
-                        className="object-cover object-center"
-                      />
-                      <div className="absolute bottom-4 right-4 hidden h-[34%] w-[26%] overflow-hidden rounded-2xl border-4 sm:block border-cream-50 shadow-lg">
-                        <Image src={pictures.second.src} alt={pictures.second.alt} fill sizes="12vw" className="object-cover object-center" />
-                      </div>
-                    </div>
-                    <div className="flex flex-1 flex-col justify-center gap-1.5 p-4 sm:flex-row sm:items-end sm:justify-between sm:gap-6 sm:p-7 lg:p-9">
-                      <h2 className="text-[1.2rem] leading-tight text-ink sm:text-[1.7rem] lg:text-[2rem]">{product.name}</h2>
-                      <p className="shrink-0 font-display text-2xl text-gold-dark sm:text-3xl">{euro(product.priceCents)}</p>
-                    </div>
-                  </article>
-                </Reveal>
-              );
-            })}
-          </ul>
+          <NoelProducts
+            items={noel.products.map((product) => ({
+              id: product.id,
+              name: product.name,
+              priceCents: product.priceCents,
+              photos: [...productPhotos[product.id as keyof typeof productPhotos]],
+            }))}
+            note={noel.promo.banner.note}
+          />
         </div>
       </section>
 
@@ -120,7 +103,7 @@ export default function NoelPage() {
                 ))}
               </div>
               <p className="mt-3 text-[0.8rem] text-ink-400 sm:mt-4 sm:text-[0.85rem]">Les champs marqués d&apos;un * sont obligatoires.</p>
-              <div className="mt-6 sm:mt-10">
+              <div id="commande" className="mt-6 scroll-mt-24 sm:mt-10">
                 <NoelOrderForm />
               </div>
             </div>

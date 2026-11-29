@@ -26,7 +26,7 @@ export default function HomePage() {
   return (
     <>
       {/* Ouverture */}
-      <section className="relative overflow-hidden bg-cream pt-32 pb-10 sm:pb-16 lg:flex lg:min-h-svh lg:items-center lg:pt-28 lg:pb-16">
+      <section className="relative overflow-hidden bg-cream pt-32 pb-20 lg:flex lg:min-h-svh lg:items-center lg:pt-28 lg:pb-16">
         <div
           aria-hidden
           className="pointer-events-none absolute -right-48 -top-40 h-[46rem] w-[46rem] rounded-full opacity-70 blur-3xl"
@@ -39,7 +39,7 @@ export default function HomePage() {
         />
 
         <div className="container-page relative">
-          <div className="grid items-center gap-10 sm:gap-16 lg:grid-cols-12 lg:gap-10">
+          <div className="grid items-center gap-16 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-6">
               <p
                 className="eyebrow flex items-center gap-4 text-gold-dark"
@@ -49,20 +49,20 @@ export default function HomePage() {
                 {hero.eyebrow}
               </p>
               <h1
-                className="mt-5 text-[clamp(2.4rem,6.4vw,5.9rem)] sm:mt-7 leading-[0.98] text-ink"
+                className="mt-7 text-[clamp(2.9rem,6.4vw,5.9rem)] leading-[0.98] text-ink"
                 style={{ animation: "fade-up 1.2s cubic-bezier(0.22,1,0.36,1) 280ms both" }}
               >
                 Créations personnalisées pour tous vos{" "}
                 <em className="text-gold-dark">événements spéciaux</em>
               </h1>
               <p
-                className="mt-4 max-w-md text-[1rem] leading-[1.7] text-ink-500 sm:mt-8 sm:text-[1.0625rem] sm:leading-[1.8]"
+                className="mt-8 max-w-md text-[1.0625rem] leading-[1.8] text-ink-500"
                 style={{ animation: "fade-up 1.2s cubic-bezier(0.22,1,0.36,1) 420ms both" }}
               >
                 {hero.text}
               </p>
               <div
-                className="mt-6 flex flex-col gap-3 sm:mt-11 sm:flex-row sm:gap-4"
+                className="mt-11 flex flex-col gap-4 sm:flex-row"
                 style={{ animation: "fade-up 1.2s cubic-bezier(0.22,1,0.36,1) 540ms both" }}
               >
                 <Button href={hero.primaryCta.href}>{hero.primaryCta.label}</Button>
@@ -73,7 +73,7 @@ export default function HomePage() {
             </div>
 
             <div
-              className="relative mx-auto hidden w-full max-w-xl sm:block lg:col-span-6 lg:max-w-none"
+              className="relative mx-auto w-full max-w-xl lg:col-span-6 lg:max-w-none"
               style={{ animation: "fade-in 1.6s cubic-bezier(0.22,1,0.36,1) 250ms both" }}
             >
               <div className="relative ml-auto aspect-[4/5] w-[78%] overflow-hidden rounded-t-full rounded-b-[2rem] shadow-[0_60px_100px_-60px_rgba(27,22,19,0.6)]">

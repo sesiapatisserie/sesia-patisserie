@@ -93,6 +93,17 @@ export function NoelOrderForm() {
     if (status === "error") errorRef.current?.scrollIntoView({ block: "center", behavior: "smooth" });
   }, [status, message]);
 
+  // « Commander ce coffret » depuis la fiche produit : on ajoute un exemplaire (sauf s'il est épuisé).
+  useEffect(() => {
+    const onAdd = (event: Event) => {
+      const id = (event as CustomEvent<string>).detail;
+      if (typeof id !== "string" || remaining?.[id] === 0) return;
+      setQuantities((current) => (current[id] ? current : { ...current, [id]: 1 }));
+    };
+    window.addEventListener("noel:add", onAdd);
+    return () => window.removeEventListener("noel:add", onAdd);
+  }, [remaining]);
+
   const now = clock ? clock.serverNow + (nowMs - clock.localAt) : null;
   const opensAt = noel.opensAt ? Date.parse(noel.opensAt) : null;
   const closesAt = endsAt ? Date.parse(endsAt) : null;
