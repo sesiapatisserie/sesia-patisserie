@@ -2,7 +2,7 @@
   "_aide": "Source unique pour la page /noel ET pour le Worker (prix, créneaux, stock). Prix en centimes. « active » : INTERRUPTEUR GÉNÉRAL. false = le site redevient comme avant Noël (plus de bandeau, d'encart d'accueil, d'entrée de menu ; la page /noel affiche « terminé » ; les commandes sont refusées). opensAt / closesAt : dates ISO avec décalage horaire, ex. 2026-12-01T20:00:00+01:00 (heure de Paris en hiver) ; null = pas de limite. promoUntil : après cette date, bandeau, encart et menu disparaissent seuls et les commandes se ferment (sauf si closesAt est plus tôt). « stock » = quantité totale vendable ; « holdMinutes » = durée de réserve d'un panier non payé.",
   "active": true,
   "promoUntil": "2026-12-14T00:00:00+01:00",
-  "opensAt": null,
+  "opensAt": "2026-11-29T20:00:00+01:00",
   "closesAt": null,
   "title": "Deux coffrets gourmands et artisanaux à offrir ou à partager",
   "notice": [
